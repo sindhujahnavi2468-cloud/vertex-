@@ -18,7 +18,7 @@ nav{position:fixed;inset:0 0 auto;z-index:10;height:80px;background:#fff;border-
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-block;background:var(--m);color:#fff;border:1px solid var(--m);padding:14px 34px;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:.3s}.btn:hover{background:var(--r)}
 .btn.o{background:0;color:var(--m)}.btn.o:hover{color:#fff;background:var(--m)}.hero .btn.o{color:var(--m);background:#fffaf0e6;border-color:var(--g)}.hero .btn.o:hover{background:var(--m);color:#fff}
-.btn.gold{background:linear-gradient(135deg,#f1e2bc,#d4b470 55%,#bd9a55);color:#33270f;border:0;border-radius:99px;font-weight:600;padding:18px 44px;box-shadow:0 6px 24px #c5a05966}
+.btn.gold{background:linear-gradient(135deg,#f1e2bc,#d4b470 55%,#bd9a55);color:#33270f;border:0;border-radius:99px;font-weight:600;font-size:14px;padding:23px 56px;box-shadow:0 6px 24px #c5a05966}
 .sec{padding:100px 6vw;border-top:1px solid var(--line);text-align:center}.off{background:var(--off)}
 .sec h2{font-size:clamp(38px,5vw,70px);margin-bottom:14px}.lead{font:italic 19px/1.8 'Cormorant Garamond',serif;color:#80705c;max-width:640px;margin:0 auto 46px}
 .about{display:grid;grid-template-columns:400px 1fr;gap:70px;text-align:left;max-width:1100px;margin:auto}.about .lead{margin:0 0 24px}
@@ -50,8 +50,10 @@ table{width:100%;border-collapse:collapse;margin-bottom:28px;text-align:left}td{
 .box{background:#fff;border:1px solid #eadfca;border-radius:10px;padding:22px;margin-bottom:18px;text-align:left}.box ul{padding-left:18px}.terms{max-height:170px;overflow-y:auto;font-size:13px}
 .acc{display:flex;justify-content:center;gap:10px;margin:20px 0}.acc input{width:20px}.err{min-height:24px;color:#C0392B;margin-top:14px}
 @media(max-width:900px){.sec{padding:70px 20px}.about,.three,.films .three,.ql{grid-template-columns:1fr}#ab{height:420px}.thumbs,.panel{grid-template-columns:1fr 1fr}.side{display:none}.cards{grid-template-columns:1fr 1fr}.logo{font-size:24px}}
+.btn.gold.navq{position:absolute;right:72px;padding:15px 26px;font-size:12px;letter-spacing:.18em;white-space:nowrap}
+@media(max-width:600px){nav{justify-content:flex-start;padding-left:14px}.logo small{letter-spacing:.14em;font-size:7px}.btn.gold.navq{right:52px;padding:12px 12px;font-size:10px;letter-spacing:.06em}.burger{right:14px}.btn.gold{padding:21px 34px}}
 </style></head><body>
-<nav><a class="logo" href="#top" data-logo>Vertex<small>Wedding Photography</small></a><button class="burger" aria-label="Menu" onclick="menu.classList.toggle('on')">☰</button></nav>
+<nav><a class="logo" href="#top" data-logo>Vertex<small>Wedding Photography</small></a><button class="btn gold navq" onclick="openQ()">✦ Build your quote</button><button class="burger" aria-label="Menu" onclick="menu.classList.toggle('on')">☰</button></nav>
 <div id="menu" onclick="this.classList.remove('on')"><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#films">Films</a><a href="#contact">Contact</a><button class="btn" onclick="openQ()">Get a quote</button></div>
 <header class="hero" id="top"><div id="hero"></div><span class="frame"></span><div class="row"><a class="btn" href="#portfolio">View portfolio</a><a class="btn o" href="#about">Our story</a></div><button class="btn gold" onclick="openQ()">✦ Build your quote</button></header>
 <section class="sec" id="about"><div class="about"><div><div class="slot" id="ab">Studio photo</div></div><div><h2>A story to tell</h2><p class="lead">Weddings move fast: a glance across the mandapam, a parent’s quiet tears, a laugh nobody planned. We photograph it the way it felt.</p><div class="kp"><b>The craft</b>Candid and traditional photography</div><div class="kp"><b>The films</b>Cinematic and documentary wedding films</div><div class="kp"><b>The reach</b>Hyderabad, Andhra, Telangana and destination weddings</div></div></div></section>
