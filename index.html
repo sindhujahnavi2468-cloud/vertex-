@@ -123,7 +123,7 @@ function draw(keep){const P=pages(),p=P[i],e=p.e,y=$('qp').scrollTop;let h='';
 const head=(t,s)=>`<h1>${esc(t)}</h1><p class="sub">${s||''}</p>`;
 const card=(on,fn,label,extra='',pic='')=>`<div class="card ${on?'on':''}" onclick="${fn}" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">${pic}<b>${label}</b>${extra}</div>`;
 
-if(p.k==='loc')h=head('Is your wedding in Hyderabad?','Prices depend on where we travel.')+`<div class="cards">${card(loc==='l',"setLoc('l')",'Yes, Hyderabad','incl. Secunderabad')}${card(loc==='o',"setLoc('o')",'No, outside Hyderabad','Travel pricing applies')}</div>`;
+if(p.k==='loc')h=head('Is your wedding in Hyderabad?','Prices depend on where we travel.')+`<div class="cards">${card(loc==='l',"setLoc('l')",'Yes, Hyderabad','incl. Secunderabad')}${card(loc==='o',"setLoc('o')",'No, outside Hyderabad','Travel pricing applies')}</div>`+(loc==='o'?`<div class="form" style="margin-top:24px"><input id="pl" placeholder="Enter your wedding location (city / town)" aria-label="Wedding location" value="${esc(info.place)}" oninput="info.place=this.value" onkeydown="if(event.key==='Enter')next()"></div>`:'');
 else if(p.k==='ask')h=head(e.ask)+`<div class="cards">${card(ans[e.id]==='y',`yn('${e.id}','y')`,'Yes','',img('yes'))}${card(ans[e.id]==='n',`yn('${e.id}','n')`,'No','',img('no'))}</div>`;
 else if(p.k==='pick')h=head(title(e),e.sub||'Choose your coverage')+(e.name?`<div class="form" style="margin-bottom:24px"><input placeholder="Event name" value="${esc(info[e.id])}" oninput="info['${e.id}']=this.value"></div>`:'')+`<div class="cards">${e.items.map(x=>{const q=sel[x[0]];return card(q,`tog('${x[0]}')`,x[1],(price(x)?rs(price(x)):'')+(q&&!e.one&&!e.noqty?`<div class="qty" onclick="event.stopPropagation()"><button onclick="qty('${x[0]}',-1)">−</button>${q}<button onclick="qty('${x[0]}',1)">+</button></div>`:''),icon(x[0]))}).join('')}</div>`;
 else if(p.k==='info')h=head('Your wedding details','Almost done')+`<div class="form">${[['name','Your full name','text'],['date','Wedding date','date'],['venue','Venue and city','text'],['phone','10-digit phone number','tel'],['email','Email address','email']].map(f=>`<label style="text-align:left">${f[1]}<input type="${f[2]}" value="${esc(info[f[0]])}" oninput="info['${f[0]}']=this.value"></label>`).join('')}</div>`;
@@ -141,20 +141,21 @@ return `<h1>Your quote</h1><p class="sub">The same selections, in and outside Hy
 <label class="acc"><input type="checkbox" id="ok"> I accept the terms and conditions</label><button class="btn" style="width:100%" onclick="send()">Send via WhatsApp</button><p style="margin-top:16px"><a href="#" onclick="back();return false">Edit quote selections</a></p>`}
 
 const err=m=>$('er').textContent=m;
-function setLoc(v){loc=v;i++;draw()}
+function setLoc(v){loc=v;if(v==='l'){i++;draw()}else{draw(1);$('pl').focus()}}
 function yn(id,v){ans[id]=v;i++;draw()}
 function tog(id){const e=S.find(e=>e.items.some(x=>x[0]===id));if(sel[id])delete sel[id];else{if(e.one)e.items.forEach(x=>delete sel[x[0]]);const m=id.match(/_([fh])([pv])$/);if(m)delete sel[id.slice(0,-2)+(m[1]==='f'?'h':'f')+m[2]];sel[id]=1}draw(1)}
 function qty(id,d){sel[id]+=d;if(sel[id]<1)delete sel[id];draw(1)}
 function back(){i--;draw()}
 function next(){const p=pages()[i],e=p.e;
 if(p.k==='loc'&&!loc)return err('Please choose a location.');
+if(p.k==='loc'&&loc==='o'&&!info.place?.trim())return err('Please enter your wedding location.');
 if(p.k==='ask'&&!ans[e.id])return err('Please choose Yes or No.');
 if(p.k==='pick'){if(e.req&&!e.items.some(x=>sel[x[0]]))return err('Please select at least one option.');if(e.name&&!info[e.id]?.trim())return err('Please type the event name.')}
 if(p.k==='info'){if(!['name','date','venue','email'].every(k=>info[k]?.trim()))return err('Please fill in all the details.');if(!/^(\+?91)?[6-9]\d{9}$/.test((info.phone||'').replace(/[\s-]/g,'')))return err('Please enter a valid 10-digit phone number.')}
 i++;draw()}
 const wa=m=>window.open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank');
 function send(){if(!$('ok').checked)return err('Please accept the terms to continue.');
-wa(`*VERTEX WEDDING PHOTOGRAPHY — QUOTE*\n\nName: ${info.name}\nPhone: ${info.phone}\nEmail: ${info.email}\nDate: ${info.date}\nVenue: ${info.venue}\nLocation: ${loc==='l'?'Hyderabad':'Outside Hyderabad'}\n\n${lines().map(l=>`• ${title(l.e)}: ${l.n} × ${l.q} ${l.a?rs(l.a):''}`).join('\n')}\n\n*TOTAL: ${rs(total())}*\nIn Hyderabad: ${rs(base())}\nOutside Hyderabad: ${rs(out())}`)}
+wa(`*VERTEX WEDDING PHOTOGRAPHY — QUOTE*\n\nName: ${info.name}\nPhone: ${info.phone}\nEmail: ${info.email}\nDate: ${info.date}\nVenue: ${info.venue}\nLocation: ${loc==='l'?'Hyderabad':'Outside Hyderabad - '+info.place.trim()}\n\n${lines().map(l=>`• ${title(l.e)}: ${l.n} × ${l.q} ${l.a?rs(l.a):''}`).join('\n')}\n\n*TOTAL: ${rs(total())}*\nIn Hyderabad: ${rs(base())}\nOutside Hyderabad: ${rs(out())}`)}
 function enq(){wa(`Enquiry for Vertex\nName: ${$('cn').value}\nDate: ${$('cd').value}\nDetails: ${$('cm').value}`)}
 
 /* ===== CONTENT: same field names as your existing admin ===== */
