@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertex Wedding Photography | Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--m:#6b5330;--r:#8f6f3a;--g:#c5a059;--ink:#3a3024;--off:#f8f3ea;--line:#c5a05944}
+html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:#fff;color:var(--ink);font:300 15px/1.7 Jost,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font-family:inherit}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.1;color:var(--m)}
+nav{position:fixed;inset:0 0 auto;z-index:10;height:80px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.logo{font:italic 30px/1 'DM Serif Display',serif;color:var(--m);text-align:center}.logo small{display:block;font:400 8px Jost;letter-spacing:.3em;text-transform:uppercase;margin-top:4px}.logo img{height:52px}
+.burger{position:absolute;right:24px;background:0;border:0;font-size:26px;color:var(--m);cursor:pointer}
+#menu{position:fixed;inset:80px 0 0;z-index:9;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;letter-spacing:.3em;text-transform:uppercase;font-size:13px}#menu.on{display:flex}
+.hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:18px;padding-bottom:48px;background:radial-gradient(at 25% 30%,#fffaf0,transparent 60%),radial-gradient(at 80% 70%,#c5a05966,transparent 60%),#eadfca}
+#hero{position:absolute;inset:0;background:center/cover;transition:background-image 1.5s}.hero>*:not(#hero){position:relative}
+.frame{position:absolute!important;inset:104px 24px 24px;border:1px solid #c5a05999;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;background:var(--m);color:#fff;border:1px solid var(--m);padding:14px 34px;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:.3s}.btn:hover{background:var(--r)}
+.btn.o{background:0;color:var(--m)}.btn.o:hover{color:#fff;background:var(--m)}.hero .btn.o{color:var(--m);background:#fffaf0e6;border-color:var(--g)}.hero .btn.o:hover{background:var(--m);color:#fff}
+.btn.gold{background:linear-gradient(135deg,#f1e2bc,#d4b470 55%,#bd9a55);color:#33270f;border:0;border-radius:99px;font-weight:600;font-size:14px;padding:23px 56px;box-shadow:0 6px 24px #c5a05966}
+.sec{padding:100px 6vw;border-top:1px solid var(--line);text-align:center}.off{background:var(--off)}
+.sec h2{font-size:clamp(38px,5vw,70px);margin-bottom:14px}.lead{font:italic 19px/1.8 'Cormorant Garamond',serif;color:#80705c;max-width:640px;margin:0 auto 46px}
+.about{display:grid;grid-template-columns:400px 1fr;gap:70px;text-align:left;max-width:1100px;margin:auto}.about .lead{margin:0 0 24px}
+#ab{height:540px;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:10px}
+.slot{background:linear-gradient(#f3ebdc,#e6d8bc) center/cover;display:flex;align-items:center;justify-content:center;color:#80673a;font-size:9px;letter-spacing:.3em;text-transform:uppercase;border:0;overflow:hidden}
+.kp{border:1px solid var(--line);padding:14px 20px;margin-top:-1px;font:italic 17px 'Cormorant Garamond'}.kp b{display:block;font:500 9px Jost;letter-spacing:.35em;text-transform:uppercase;color:var(--r)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:940px;margin:auto}.three div{background:#fff;padding:34px 20px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.thumbs .slot{aspect-ratio:4/5;cursor:pointer;align-items:flex-end;padding:14px 8px;font:italic 17px 'DM Serif Display';letter-spacing:0;text-transform:none;color:var(--ink);border-bottom:3px solid transparent;box-shadow:inset 0 -70px 40px -30px #fbf6ece6}.thumbs .on{border-color:var(--g)}
+.panel{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:24px}.panel .slot{aspect-ratio:4/5}
+.films{background:var(--off)}.films .three{background:0;border:0;gap:20px}.films .slot{aspect-ratio:9/16;background-color:#eadfca;padding:0}.films iframe{width:100%;height:100%;border:0}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:16px}.strip .slot{flex:0 0 220px;aspect-ratio:4/5}
+input,select,textarea{width:100%;border:1px solid #c5a05955;padding:13px 16px;font:16px Jost;background:#fff;color:var(--ink);border-radius:0}input:focus,textarea:focus{outline:0;border-color:var(--m)}
+.form{max-width:600px;margin:auto;display:grid;gap:14px;width:100%}
+footer{background:#f1e9da;border-top:1px solid var(--g);color:var(--ink);padding:60px 24px;text-align:center}footer .logo,footer .logo small{color:var(--m)}
+#qp{position:fixed;inset:0;background:var(--off);z-index:20;overflow-y:auto;display:none;--q:#c5a059}#qp.on{display:block}
+.qh{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #eadfca;display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:45%;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:#eadfca}.dots .d{background:var(--q)}
+.ql{display:grid;grid-template-columns:1fr 300px}.side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;background:#fff;border-left:1px solid #eadfca;padding:40px 28px;font-size:13px}
+.side div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eadfca}.side b{display:block;font:600 36px 'Cormorant Garamond';color:#8f6f3a;margin-top:20px}
+.qw{max-width:820px;width:100%;margin:auto;padding:56px 24px 120px;text-align:center}.qw h1{font-size:clamp(32px,5vw,50px);color:#3a3024}.sub{font:italic 19px 'Cormorant Garamond';color:#80705c;margin:10px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,200px));justify-content:center;gap:18px}
+.card{position:relative;background:#fff;border:1.5px solid #eadfca;border-radius:16px;padding:26px 12px;cursor:pointer;color:#8f6f3a;font-weight:500;box-shadow:0 2px 12px #6b53300f;transition:.28s}.card:hover{transform:translateY(-3px)}
+.card.on{border-color:var(--q);background:#fbf5e8}.card.on:after{content:'✓';position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--q);color:#fff;font-size:11px}
+.card img{width:72px;height:72px;object-fit:contain;margin:0 auto 12px}.card b{display:block;font-weight:500;font-size:13px;text-transform:uppercase;color:#3a3024}
+.qty{display:flex;justify-content:center;gap:14px;margin-top:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #eadfca;background:#fff;cursor:pointer}
+.nv{display:flex;justify-content:center;gap:14px;margin-top:36px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 28px}.cmp div{background:#fff;border:1.5px solid #eadfca;border-radius:16px;padding:22px 8px}.cmp .on{border-color:var(--q);background:#fbf5e8}.cmp b{display:block;font:600 clamp(28px,5vw,44px) 'Cormorant Garamond';color:#6b5330}
+table{width:100%;border-collapse:collapse;margin-bottom:28px;text-align:left}td{padding:11px 6px;border-bottom:1px solid #eadfca}td:last-child{text-align:right}.cat td{text-align:left;font:600 21px 'Cormorant Garamond';color:var(--m)}
+.box{background:#fff;border:1px solid #eadfca;border-radius:10px;padding:22px;margin-bottom:18px;text-align:left}.box ul{padding-left:18px}.terms{max-height:170px;overflow-y:auto;font-size:13px}
+.acc{display:flex;justify-content:center;gap:10px;margin:20px 0}.acc input{width:20px}.err{min-height:24px;color:#C0392B;margin-top:14px}
+@media(max-width:900px){.sec{padding:70px 20px}.about,.three,.films .three,.ql{grid-template-columns:1fr}#ab{height:420px}.thumbs,.panel{grid-template-columns:1fr 1fr}.side{display:none}.cards{grid-template-columns:1fr 1fr}.logo{font-size:24px}}
+.btn.gold.navq{position:absolute;right:72px;padding:15px 26px;font-size:12px;letter-spacing:.18em;white-space:nowrap}
+@media(max-width:600px){nav{justify-content:flex-start;padding-left:14px}.logo small{letter-spacing:.14em;font-size:7px}.btn.gold.navq{right:52px;padding:12px 12px;font-size:10px;letter-spacing:.06em}.burger{right:14px}.btn.gold{padding:21px 34px}}
+</style></head><body>
+<nav><a class="logo" href="#top" data-logo>Vertex<small>Wedding Photography</small></a><button class="btn gold navq" onclick="openQ()">✦ Build your quote</button><button class="burger" aria-label="Menu" onclick="menu.classList.toggle('on')">☰</button></nav>
+<div id="menu" onclick="this.classList.remove('on')"><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#films">Films</a><a href="#contact">Contact</a><button class="btn" onclick="openQ()">Get a quote</button></div>
+<header class="hero" id="top"><div id="hero"></div><span class="frame"></span><div class="row"><a class="btn" href="#portfolio">View portfolio</a><a class="btn o" href="#about">Our story</a></div><button class="btn gold" onclick="openQ()">✦ Build your quote</button></header>
+<section class="sec" id="about"><div class="about"><div><div class="slot" id="ab">Studio photo</div></div><div><h2>A story to tell</h2><p class="lead">Weddings move fast: a glance across the mandapam, a parent’s quiet tears, a laugh nobody planned. We photograph it the way it felt.</p><div class="kp"><b>The craft</b>Candid and traditional photography</div><div class="kp"><b>The films</b>Cinematic and documentary wedding films</div><div class="kp"><b>The reach</b>Hyderabad, Andhra, Telangana and destination weddings</div></div></div></section>
+<section class="sec off"><h2>Why Vertex</h2><p class="lead">The day passes quickly. We keep every feeling safe for you.</p><div class="three"><div><h3>Candid</h3><p>Real moments, caught as they happen</p></div><div><h3>Cinematic</h3><p>Light, framing and story, like a film</p></div><div><h3>Traditional</h3><p>Every ritual and every relative</p></div></div></section>
+<section class="sec" id="portfolio"><h2>A gallery of moments</h2><p class="lead">Choose a collection to explore.</p><div class="thumbs" id="th"></div><div class="panel" id="pn"></div></section>
+<section class="sec films" id="films"><h2>Love in motion</h2><p class="lead">Wedding films to return to.</p><div class="three" id="fm"></div></section>
+<section class="sec off"><h2>Frames we love</h2><p class="lead">Swipe to explore.</p><div class="strip" id="sn"></div></section>
+<section class="sec"><h2>Ready to begin your journey?</h2><p class="lead">Pick your events and see your price as you go.</p><button class="btn gold" onclick="openQ()">✦ Build your quote →</button></section>
+<section class="sec off" id="contact"><h2>Tell us your story</h2><p class="lead">Share your date and venue on WhatsApp.</p><div class="form"><input id="cn" placeholder="Your name"><input id="cd" type="date" aria-label="Wedding date"><textarea id="cm" rows="4" placeholder="Venue and events"></textarea><button class="btn" onclick="enq()">Send enquiry on WhatsApp</button></div></section>
+<footer><div class="logo" data-logo>Vertex<small>Wedding Photography</small></div><p><a data-s="tel" href="tel:+919000772225">+91 9000772225</a></p><p><a id="ig" target="_blank" href="https://www.instagram.com/vertexweddingphotography/">Instagram</a></p><p>© 2026 Vertex Wedding Photography</p></footer>
+<div id="qp"></div>
+<script>
+
+/* ===== EDIT THESE ===== */
+const BIN='';            // your JSONBin bin ID
+let OUTSTATION=10;       // % extra outside Hyderabad
+let D={site:{phone:'9000772225'},quote:{prices:{}}};
+
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const N={tp:'Traditional Photo',tv:'Traditional Video',cp:'Candid Photo',cv:'Cinematic Video',dr:'Drone Services'};
+const IC='https://res.cloudinary.com/dho1zs3su/image/upload/v1791';
+const ICON={cp:'195360/Candid_Photo_p1hdy4',cv:'194895/Candid_Video_msb2ji',tp:'194895/Traditional_Photo_vfxe4l',tv:'194894/Traditional_Video_t76vj6',dr:'194895/Drone_ophiax',yes:'194895/yes_jyqgbo',no:'194894/no_x35obe',al:'194896/album-heirloom_mqkt6o'};
+const img=k=>`<img src="${IC+ICON[k]}.png" alt="">`;
+const icon=id=>{const k=id.split('_')[1];return img(id[0]==='a'?'al':ICON[k]?k:/v/.test(k)||id==='wt_cine'?'cv':id[0]==='l'?'tv':'cp')};
+const set=(p,o)=>Object.entries(o).map(([k,v])=>[p+'_'+k,N[k],v]);
+const five={tp:10000,tv:10000,cp:15000,cv:15000,dr:10000};
+const half=p=>[[p+'_fp','Full Day Photo',18000,'fp'],[p+'_fv','Full Day Video',18000,'fv'],[p+'_hp','Half Day Photo',10000,'hp'],[p+'_hv','Half Day Video',10000,'hv']];
+const E=(id,t,items,o)=>({id,t,items,...o});
+const S=[
+E('eng','Engagement',set('eng',five)),
+E('pk','Pellikoduku',half('pk'),{sub:'Groom ceremony: full day or half day'}),
+E('gh','Groom Haldi',set('gh',{cp:15000,cv:15000})),
+E('pt','Pellikoothuru',half('pt'),{sub:'Bride ceremony: full day or half day'}),
+E('bh','Bride Haldi',set('bh',{cp:15000,cv:15000})),
+E('rec','Reception',set('rec',five)),
+E('wed','Wedding',set('wed',{tp:15000,tv:15000,cp:20000,cv:20000,dr:10000}),{req:1}),
+E('vr','Vratham',set('vr',{tp:10000,tv:10000})),
+E('san','Sangeeth',set('san',{tv:10000,cp:15000,cv:15000,dr:10000}),{ask:'Is there a Sangeeth?',req:1}),
+E('meh','Mehandi',set('meh',{tv:10000,cp:15000}),{ask:'Is there a Mehandi?',req:1}),
+E('x1','Additional Event',set('x1',five),{ask:'Any additional events?',name:1,req:1}),
+E('x2','Second Additional Event',set('x2',five),{ask:'Add a second additional event?',name:1,req:1,after:'x1'}),
+E('al','Traditional Album',[['al_trad','40 Sheet Premium Album',10000]],{ask:'Need a traditional album?',req:1}),
+E('ls','Live Streaming',['Engagement','Reception','Sangeeth','Wedding'].map(n=>['ls_'+n,n,10000]),{ask:'Live streaming?',sub:'Up to 5 hours per event',noqty:1,req:1}),
+E('pre','Pre-wedding Shoot',[['pre_p','Only Photos',20000],['pre_pv','Photos & Videos',40000]],{ask:'Pre-wedding shoot?',one:1,req:1}),
+E('wt','Wedding Film Style',[['wt_doc','Documentary',0],['wt_cine','Cinematic',0]],{one:1,req:1})];
+
+let loc,i,sel,ans,info;
+const price=x=>+(D.quote.prices?.[x[0]]||x[2]);
+const pages=()=>{const p=[{k:'loc'}];S.forEach(e=>{if(e.after&&ans[e.after]!=='y')return;if(e.ask)p.push({k:'ask',e});if(!e.ask||ans[e.id]==='y')p.push({k:'pick',e})});p.push({k:'info'},{k:'sum'});return p};
+const active=e=>(!e.ask||ans[e.id]==='y')&&(!e.after||ans[e.after]==='y');
+const title=e=>e.name&&info[e.id]?info[e.id]:e.t;
+const lines=()=>S.filter(active).flatMap(e=>e.items.filter(x=>sel[x[0]]).map(x=>({e,id:x[0],n:x[1],q:sel[x[0]],a:price(x)*sel[x[0]]})));
+const base=()=>lines().reduce((s,l)=>s+l.a,0);
+const out=()=>Math.round(base()*(1+OUTSTATION/100));
+const total=()=>loc==='o'?out():base();
+
+const root=location.pathname.replace(/\/build-your-quote(\/(index\.html)?)?$/,'').replace(/\/index\.html$/,'').replace(/\/$/,'');
+const isQ=()=>/\/build-your-quote(\/(index\.html)?)?$/.test(location.pathname);
+const push=u=>{try{history.pushState(null,'',u)}catch(e){}};
+function openQ(){loc='';i=0;sel={};ans={};info={};$('qp').className='on';document.body.style.overflow='hidden';if(!isQ())push(root+'/build-your-quote/');draw()}
+function hide(){$('qp').className='';document.body.style.overflow=''}
+function closeQ(){hide();push(root+'/')}
+addEventListener('popstate',()=>isQ()?openQ():hide());
+
+function draw(keep){const P=pages(),p=P[i],e=p.e,y=$('qp').scrollTop;let h='';
+const head=(t,s)=>`<h1>${esc(t)}</h1><p class="sub">${s||''}</p>`;
+const card=(on,fn,label,extra='',pic='')=>`<div class="card ${on?'on':''}" onclick="${fn}" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">${pic}<b>${label}</b>${extra}</div>`;
+
+if(p.k==='loc')h=head('Is your wedding in Hyderabad?','Prices depend on where we travel.')+`<div class="cards">${card(loc==='l',"setLoc('l')",'Yes, Hyderabad','incl. Secunderabad')}${card(loc==='o',"setLoc('o')",'No, outside Hyderabad','Travel pricing applies')}</div>`+(loc==='o'?`<div class="form" style="margin-top:24px"><input id="pl" placeholder="Enter your wedding location (city / town)" aria-label="Wedding location" value="${esc(info.place)}" oninput="info.place=this.value" onkeydown="if(event.key==='Enter')next()"></div>`:'');
+else if(p.k==='ask')h=head(e.ask)+`<div class="cards">${card(ans[e.id]==='y',`yn('${e.id}','y')`,'Yes','',img('yes'))}${card(ans[e.id]==='n',`yn('${e.id}','n')`,'No','',img('no'))}</div>`;
+else if(p.k==='pick')h=head(title(e),e.sub||'Choose your coverage')+(e.name?`<div class="form" style="margin-bottom:24px"><input placeholder="Event name" value="${esc(info[e.id])}" oninput="info['${e.id}']=this.value"></div>`:'')+`<div class="cards">${e.items.map(x=>{const q=sel[x[0]];return card(q,`tog('${x[0]}')`,x[1],(price(x)?rs(price(x)):'')+(q&&!e.one&&!e.noqty?`<div class="qty" onclick="event.stopPropagation()"><button onclick="qty('${x[0]}',-1)">−</button>${q}<button onclick="qty('${x[0]}',1)">+</button></div>`:''),icon(x[0]))}).join('')}</div>`;
+else if(p.k==='info')h=head('Your wedding details','Almost done')+`<div class="form">${[['name','Your full name','text'],['date','Wedding date','date'],['venue','Venue and city','text'],['phone','10-digit phone number','tel'],['email','Email address','email']].map(f=>`<label style="text-align:left">${f[1]}<input type="${f[2]}" value="${esc(info[f[0]])}" oninput="info['${f[0]}']=this.value"></label>`).join('')}</div>`;
+else h=summary();
+$('qp').innerHTML=`<div class="qh"><span class="logo">Vertex</span><div class="dots">${P.map((_,n)=>`<i class="${n<=i?'d':''}"></i>`).join('')}</div><button class="btn o" onclick="closeQ()">Close</button></div><div class="ql"><main class="qw">${h}<p class="err" id="er"></p><div class="nv">${i&&p.k!=='sum'?'<button class="btn o" onclick="back()">Back</button>':''}${p.k==='sum'?'':'<button class="btn" onclick="next()">Next →</button>'}</div><p style="margin-top:24px">Estimated total: <strong>${rs(total())}</strong></p></main><aside class="side"><h3>Your quote</h3>${lines().map(l=>`<div><span>${esc(title(l.e))} · ${l.n}${l.q>1?' ×'+l.q:''}</span><span>${rs(l.a)}</span></div>`).join('')||'<p>Pick a service and it appears here.</p>'}<b>${rs(total())}</b></aside></div>`;$('qp').scrollTop=keep?y:0}
+
+function summary(){const L=lines();let last,rows='';L.forEach(l=>{if(l.e!==last){rows+=`<tr class="cat"><td colspan="2">${esc(title(l.e))}</td></tr>`;last=l.e}rows+=`<tr><td>${l.n}${l.q>1?' × '+l.q:''}</td><td>${l.a?rs(l.a):'Included'}</td></tr>`});
+if(loc==='o')rows+=`<tr><td>Outstation charge (${OUTSTATION}%)</td><td>${rs(out()-base())}</td></tr>`;
+const has=r=>L.some(l=>r.test(l.id));
+const del=['Total raw footage','100+ edited highlight pictures link for each event',has(/_cv$|pre_pv|wt_cine/)&&'4K cinematic teaser',has(/_(tv|fv|hv)$/)&&'4K full-length traditional videos'].filter(Boolean);
+const terms=['All deliverables are provided within 60–75 days.','Client provides the hard disks for the data.','Client arranges accommodation and travel for outstation events.','We retain copyright of all images and may use them in our portfolio, samples, promotions, contests, exhibitions, editorials and website.','Pellikoothuru and Pellikoduku half day is 4–6 hours. Extra charges apply beyond the booked duration.','On the wedding day, coverage starts at the venue, not from home.','90% is payable by the last event and the remaining 10% after the album design is completed.'];
+const li=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+return `<h1>Your quote</h1><p class="sub">The same selections, in and outside Hyderabad</p><div class="cmp"><div class="${loc==='l'?'on':''}">In Hyderabad<b>${rs(base())}</b>${loc==='l'?'Your wedding':''}</div><div class="${loc==='o'?'on':''}">Outside Hyderabad<b>${rs(out())}</b>${loc==='o'?'Your wedding':''}</div></div><table>${rows}</table>
+<div class="box"><h3>Standard deliverables</h3>${li(del)}</div><div class="box terms">${li(terms)}</div>
+<label class="acc"><input type="checkbox" id="ok"> I accept the terms and conditions</label><button class="btn" style="width:100%" onclick="send()">Send via WhatsApp</button><p style="margin-top:16px"><a href="#" onclick="back();return false">Edit quote selections</a></p>`}
+
+const err=m=>$('er').textContent=m;
+function setLoc(v){loc=v;if(v==='l'){i++;draw()}else{draw(1);$('pl').focus()}}
+function yn(id,v){ans[id]=v;i++;draw()}
+function tog(id){const e=S.find(e=>e.items.some(x=>x[0]===id));if(sel[id])delete sel[id];else{if(e.one)e.items.forEach(x=>delete sel[x[0]]);const m=id.match(/_([fh])([pv])$/);if(m)delete sel[id.slice(0,-2)+(m[1]==='f'?'h':'f')+m[2]];sel[id]=1}draw(1)}
+function qty(id,d){sel[id]+=d;if(sel[id]<1)delete sel[id];draw(1)}
+function back(){i--;draw()}
+function next(){const p=pages()[i],e=p.e;
+if(p.k==='loc'&&!loc)return err('Please choose a location.');
+if(p.k==='loc'&&loc==='o'&&!info.place?.trim())return err('Please enter your wedding location.');
+if(p.k==='ask'&&!ans[e.id])return err('Please choose Yes or No.');
+if(p.k==='pick'){if(e.req&&!e.items.some(x=>sel[x[0]]))return err('Please select at least one option.');if(e.name&&!info[e.id]?.trim())return err('Please type the event name.')}
+if(p.k==='info'){if(!['name','date','venue','email'].every(k=>info[k]?.trim()))return err('Please fill in all the details.');if(!/^(\+?91)?[6-9]\d{9}$/.test((info.phone||'').replace(/[\s-]/g,'')))return err('Please enter a valid 10-digit phone number.')}
+i++;draw()}
+const wa=m=>window.open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank');
+function send(){if(!$('ok').checked)return err('Please accept the terms to continue.');
+wa(`*VERTEX WEDDING PHOTOGRAPHY — QUOTE*\n\nName: ${info.name}\nPhone: ${info.phone}\nEmail: ${info.email}\nDate: ${info.date}\nVenue: ${info.venue}\nLocation: ${loc==='l'?'Hyderabad':'Outside Hyderabad - '+info.place.trim()}\n\n${lines().map(l=>`• ${title(l.e)}: ${l.n} × ${l.q} ${l.a?rs(l.a):''}`).join('\n')}\n\n*TOTAL: ${rs(total())}*\nIn Hyderabad: ${rs(base())}\nOutside Hyderabad: ${rs(out())}`)}
+function enq(){wa(`Enquiry for Vertex\nName: ${$('cn').value}\nDate: ${$('cd').value}\nDetails: ${$('cm').value}`)}
+
+/* ===== CONTENT: same field names as your existing admin ===== */
+const CATS={prewedding:'Pre-Wedding',engagement:'Engagement',haldi:'Haldi & Mehendi',wedding:'Wedding Day',reception:'Receptions',candid:'Candid Portraits'};
+const url=u=>esc(encodeURI(u)),slot=(u,t='',x='')=>`<div class="slot" ${x} ${u?`style="background-image:url('${url(u)}')"`:''}>${t}</div>`;
+let cat='wedding',timer;
+function show(k){cat=k;$('th').innerHTML=Object.entries(CATS).map(([c,n])=>slot(D[c]?.[0],n,`role="button" tabindex="0" onclick="show('${c}')" onkeydown="if(event.key==='Enter')this.click()"`).replace('class="slot"',`class="slot ${c===k?'on':''}"`)).join('');
+$('pn').innerHTML=(D[k]?.length?D[k]:Array(5).fill('')).map(u=>slot(u,u?'':'Coming soon')).join('')}
+function apply(){const put=(id,u)=>{if(u){$(id).style.backgroundImage=`url("${encodeURI(u)}")`}};
+const H=D.heroImages||[];put('hero',H[0]);clearInterval(timer);let n=0;if(H.length>1)timer=setInterval(()=>put('hero',H[++n%H.length]),6000);
+if(D.aboutPhoto?.[0]){put('ab',D.aboutPhoto[0]);$('ab').textContent=''}
+if(D.logo?.[0])document.querySelectorAll('[data-logo]').forEach(a=>a.innerHTML=`<img src="${url(D.logo[0])}" alt="Vertex">`);
+show(cat);
+$('sn').innerHTML=(D.snapshot?.length?D.snapshot:Array(8).fill('')).map(u=>slot(u,u?'':'Photo')).join('');
+$('fm').innerHTML=(D.videos?.length?D.videos:[{},{},{}]).map(v=>v.type==='yt'?`<div class="slot"><iframe src="https://www.youtube.com/embed/${esc(v.id)}" title="${esc(v.title)}" allowfullscreen loading="lazy"></iframe></div>`:v.url?`<div class="slot"><video src="${url(v.url)}" controls playsinline preload="metadata" style="width:100%"></video></div>`:'<div class="slot">Film coming soon</div>').join('')}
+apply();
+if(BIN)fetch(`https://api.jsonbin.io/v3/b/${BIN}/latest`).then(r=>r.json()).then(j=>{const r=j.record||{};D={...D,...r,quote:{...D.quote,...r.quote}};if(D.quote.outstation!=null)OUTSTATION=+D.quote.outstation;apply()}).catch(()=>{});
+if(isQ()||location.hash==='#quote')openQ();
+</script></body></html>
