@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Vertex Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.6 system-ui,sans-serif;background:#f8f3ea;color:#3a3024}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;color:#6b5330}
+input,button{font:inherit;color:inherit}
+input:not([type=checkbox]){width:100%;padding:10px 12px;border:1px solid #e0d3b8;background:#fff;font-size:16px}
+.btn{background:#6b5330;color:#fff;border:1px solid #6b5330;padding:9px 18px;cursor:pointer}.btn:disabled{opacity:.5}.btn.s{background:#fff;color:#6b5330;border-color:#c5a059}
+#gate{position:fixed;inset:0;background:#f8f3ea;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px}
+#gate form{background:#fff;border-top:3px solid #c5a059;padding:36px 28px;max-width:380px;width:100%;display:grid;gap:14px;text-align:center}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e0d3b8;padding:10px 16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px}nav button{white-space:nowrap}
+main{max-width:900px;margin:auto;padding:20px 16px 80px}
+.card{background:#fff;border:1px solid #e0d3b8;padding:20px;margin-bottom:16px}.card h3{margin-bottom:4px}.hint{font-size:12px;color:#80705c;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.ph{border:1px solid #e0d3b8;padding:6px}.ph img,.ph video{width:100%;height:150px;object-fit:contain;background:#f3ebdc}
+.ph div{display:flex;gap:4px;margin-top:6px}.ph button{flex:1;padding:4px;cursor:pointer;background:#fff;border:1px solid #e0d3b8}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #eee4d0}td:last-child{width:130px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#3a3024;color:#fff;padding:10px 18px;display:none;max-width:92vw;z-index:10}
+#warn{display:none;background:#fff3cd;padding:12px 16px}
+</style></head><body>
+<div id="gate"><form onsubmit="login(event)"><h2>Vertex Admin</h2><input type="password" id="key" name="password" placeholder="Paste JSONBin master key" autocomplete="current-password" required><label><input type="checkbox" id="rem"> Remember on this device</label><button class="btn">Enter</button><p id="ge" style="color:#b0382b"></p></form></div>
+<header><div class="bar"><h2>Vertex Admin</h2><div class="bar"><span id="dy" style="color:#b0382b"></span><a class="btn s" href="index.html" target="_blank" style="text-decoration:none">View site</a><button class="btn s" onclick="logout()">Log out</button><button class="btn" id="sv" onclick="save()" disabled>Save &amp; Publish</button></div></div><nav id="nav"></nav></header>
+<div id="warn">Your website can't read this bin yet. On jsonbin.io, set the bin to <b>Public</b>.</div>
+<main id="pg"></main><div id="msg"></div>
+<script>
+const BIN='6b2f72e320bef432c74606e2',CLOUD='u8f3rysn',PRESET='vertex_photography',API='https://api.jsonbin.io/v3/b/'+BIN;
+const IC='https://res.cloudinary.com/dho1zs3su/image/upload/v1791';
+const ICONS={cp:['Candid Photo','195360/Candid_Photo_p1hdy4'],cv:['Cinematic Video','194895/Candid_Video_msb2ji'],tp:['Traditional Photo','194895/Traditional_Photo_vfxe4l'],tv:['Traditional Video','194894/Traditional_Video_t76vj6'],dr:['Drone','194895/Drone_ophiax'],al:['Album','194896/album-heirloom_mqkt6o'],yes:['"Yes" button','194895/yes_jyqgbo'],no:['"No" button','194894/no_x35obe']};
+const GAL=[['prewedding','Pre-Wedding'],['engagement','Engagement'],['haldi','Haldi & Mehendi'],['wedding','Wedding Day'],['reception','Receptions'],['candid','Candid Portraits']];
+/* price keys must match index.html */
+const N={tp:['Traditional Photo'],tv:['Traditional Video'],cp:['Candid Photo'],cv:['Cinematic Video'],dr:['Drone Services']};
+const set=(p,o)=>Object.entries(o).map(([k,v])=>[p+'_'+k,N[k][0],v]);
+const five={tp:10000,tv:10000,cp:15000,cv:15000,dr:10000},cc={cp:15000,cv:15000};
+const half=p=>[[p+'_fp','Full Day Photo',18000],[p+'_fv','Full Day Video',18000],[p+'_hp','Half Day Photo',10000],[p+'_hv','Half Day Video',10000]];
+const PR=[['Engagement',set('eng',five)],['Pellikoduku',half('pk')],['Groom Haldi',set('gh',cc)],['Pellikoothuru',half('pt')],['Bride Haldi',set('bh',cc)],['Reception',set('rec',five)],['Wedding',set('wed',{tp:15000,tv:15000,cp:20000,cv:20000,dr:10000})],['Vratham',set('vr',{tp:10000,tv:10000})],['Sangeeth',set('san',{tv:10000,cp:15000,cv:15000,dr:10000})],['Mehandi',set('meh',{tv:10000,cp:15000})],['Additional Event',set('x1',five)],['Second Additional Event',set('x2',five)],['Traditional Album',[['al_trad','40 Sheet Premium Album',10000]]],['Live Streaming',['Engagement','Reception','Sangeeth','Wedding'].map(n=>['ls_'+n,n,10000])],['Pre-wedding Shoot',[['pre_p','Only Photos',20000],['pre_pv','Photos & Videos',40000]]]];
+const TABS=['Main images','Galleries','Films','Quote icons','Prices','Contact'];
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D={},KEY='',tab=TABS[0],dirty=false,busy=0;
+const store=(s,f)=>{try{return f(window[s])}catch(e){return null}};
+function say(t){$('msg').textContent=t;$('msg').style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>$('msg').style.display='none',5000)}
+function mark(){dirty=true;$('dy').textContent='Unsaved changes'}
+async function login(e){e&&e.preventDefault();KEY=$('key').value.trim();$('ge').textContent='Loading…';
+try{const r=await fetch(API+'/latest',{headers:{'X-Master-Key':KEY},cache:'no-store'});if(!r.ok)throw new Error(r.status===401?'Wrong master key.':'Could not load the bin (error '+r.status+').');D=(await r.json()).record||{}}
+catch(x){$('ge').textContent=x.message;return}
+D.site={phone:'9000772225',...D.site};D.quote={outstation:10,...D.quote};D.quote.prices=D.quote.prices||{};D.icons=D.icons||{};
+store($('rem').checked?'localStorage':'sessionStorage',s=>s.setItem('vk',KEY));
+$('ge').textContent='';$('gate').style.display='none';$('sv').disabled=false;render();
+fetch(API+'/latest',{cache:'no-store'}).then(r=>{if(!r.ok)$('warn').style.display='block'}).catch(()=>{})}
+function logout(){store('localStorage',s=>s.removeItem('vk'));store('sessionStorage',s=>s.removeItem('vk'));location.reload()}
+async function save(){if(busy)return say('Wait for the upload to finish.');$('sv').disabled=true;
+try{const r=await fetch(API,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':KEY,'X-Bin-Versioning':'false'},body:JSON.stringify(D)});if(!r.ok)throw new Error('error '+r.status);dirty=false;$('dy').textContent='';say('Saved. Refresh your website to see it.')}
+catch(x){say('Save failed: '+x.message)}$('sv').disabled=false}
+function upload(accept,multi,done){const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=multi;
+i.onchange=async()=>{const type=accept.split('/')[0];busy++;let n=0;const fs=[...i.files];
+for(const f of fs){say('Uploading '+(n+1)+' of '+fs.length+'…');try{if(f.size>(type==='video'?100:10)*1048576)throw new Error(f.name+' is too large');const fd=new FormData();fd.append('file',f);fd.append('upload_preset',PRESET);
+const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body:fd}),j=await r.json();if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');
+done(type==='image'?j.secure_url.replace('/upload/','/upload/f_auto,q_auto,w_1800,c_limit/'):j.secure_url,f);mark();n++;render()}catch(x){alert(x.message)}}
+busy--;say(n+' uploaded. Now press Save & Publish.')};i.click()}
+/* image lists */
+const list=k=>D[k]||(D[k]=[]);
+function add(k,multi){upload('image/*',multi,u=>{if(multi)list(k).push(u);else D[k]=[u]})}
+function rm(k,n){D[k].splice(n,1);mark();render()}
+function mv(k,n,d){const a=D[k],j=n+d;if(j<0||j>=a.length)return;[a[n],a[j]]=[a[j],a[n]];mark();render()}
+function box(k,title,hint,multi=true){const a=D[k]||[];return `<div class="card"><h3>${title}</h3><p class="hint">${hint}</p><div class="grid">${a.map((u,n)=>`<div class="ph"><img src="${esc(u)}" alt=""><div>${multi?`<button onclick="mv('${k}',${n},-1)" aria-label="Move earlier">←</button><button onclick="mv('${k}',${n},1)" aria-label="Move later">→</button>`:''}<button onclick="rm('${k}',${n})">Remove</button></div></div>`).join('')}</div><button class="btn" onclick="add('${k}',${multi})">${multi?'+ Add photos':a.length?'Change image':'+ Upload'}</button></div>`}
+/* films */
+const ytId=s=>(s.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/)||[])[1];
+function addYT(){const id=ytId($('yt').value.trim());if(!id)return say('That is not a YouTube link.');list('videos').push({type:'yt',id,title:'Wedding film'});mark();render()}
+function addVid(){upload('video/*',false,(u,f)=>list('videos').push({url:u,title:f.name.replace(/\.\w+$/,'')}))}
+function films(){return `<div class="card"><h3>Wedding films</h3><p class="hint">Shown in "Love in motion". Vertical videos fit best.</p><div class="grid">${(D.videos||[]).map((v,n)=>`<div class="ph">${v.type==='yt'?`<img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="">`:`<video src="${esc(v.url)}" preload="metadata" controls></video>`}<input value="${esc(v.title)}" aria-label="Film title" oninput="D.videos[${n}].title=this.value;mark()"><div><button onclick="mv('videos',${n},-1)" aria-label="Move earlier">←</button><button onclick="mv('videos',${n},1)" aria-label="Move later">→</button><button onclick="rm('videos',${n})">Remove</button></div></div>`).join('')}</div><input id="yt" placeholder="Paste a YouTube link" style="margin-bottom:8px"><button class="btn" onclick="addYT()">+ Add YouTube film</button> <button class="btn s" onclick="addVid()">Upload video (max 100 MB)</button></div>`}
+/* icons, prices, contact */
+function icon(k){upload('image/*',false,u=>D.icons[k]=u)}
+function reset(k){delete D.icons[k];mark();render()}
+function icons(){return `<div class="card"><h3>Quote builder icons</h3><p class="hint">Square PNGs with a transparent background work best.</p><div class="grid">${Object.entries(ICONS).map(([k,[n,p]])=>`<div class="ph"><p>${esc(n)}</p><img src="${esc(D.icons[k]||IC+p+'.png')}" alt=""><div><button onclick="icon('${k}')">Change</button>${D.icons[k]?`<button onclick="reset('${k}')">Default</button>`:''}</div></div>`).join('')}</div></div>`}
+function price(k,v){if(+v>0)D.quote.prices[k]=+v;else delete D.quote.prices[k];mark()}
+function prices(){return `<div class="card"><h3>Outstation extra (%)</h3><input type="number" min="0" value="${esc(D.quote.outstation)}" oninput="D.quote.outstation=+this.value;mark()"></div><p class="hint">Amounts in ₹. An empty box uses the default shown in grey.</p>`+PR.map(([t,items])=>`<div class="card"><h3>${t}</h3><table>${items.map(([k,l,d])=>`<tr><td>${l}</td><td><input type="number" min="0" aria-label="${t} ${l}" placeholder="${d}" value="${esc(D.quote.prices[k])}" oninput="price('${k}',this.value)"></td></tr>`).join('')}</table></div>`).join('')}
+const VIEW={'Main images':()=>box('logo','Logo','Replaces the "Vertex" text. Transparent PNG.',false)+box('heroImages','Top banner','Add several for a slideshow. Wide photos work best.')+box('aboutPhoto','Studio photo','Shown beside "A story to tell".',false)+box('snapshot','Frames we love','The swipe strip.'),
+Galleries:()=>GAL.map(([k,n])=>box(k,n,'The first photo is the cover.')).join(''),Films:films,'Quote icons':icons,Prices:prices,
+Contact:()=>`<div class="card"><h3>WhatsApp number</h3><p class="hint">10 digits. Quotes and enquiries go here.</p><input type="tel" value="${esc(D.site.phone)}" oninput="D.site.phone=this.value;mark()"></div>`};
+function go(n){tab=TABS[n];render();scrollTo(0,0)}
+function render(){const y=scrollY;$('nav').innerHTML=TABS.map((t,n)=>`<button class="btn ${t===tab?'':'s'}" onclick="go(${n})">${t}</button>`).join('');$('pg').innerHTML=VIEW[tab]();scrollTo(0,y)}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+const saved=store('localStorage',s=>s.getItem('vk'))||store('sessionStorage',s=>s.getItem('vk'));
+if(saved){$('key').value=saved;$('rem').checked=!!store('localStorage',s=>s.getItem('vk'));login()}
+</script></body></html>
