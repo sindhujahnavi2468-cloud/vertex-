@@ -18,7 +18,7 @@ main{max-width:900px;margin:auto;padding:20px 16px 80px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .ph{border:1px solid #e0d3b8;padding:6px}.ph img,.ph video{width:100%;height:150px;object-fit:contain;background:#f3ebdc}
 .ph div{display:flex;gap:4px;margin-top:6px}.ph button{flex:1;padding:4px;cursor:pointer;background:#fff;border:1px solid #e0d3b8}
-table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #eee4d0}td:last-child{width:130px}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #eee4d0}td+td{width:32%}th{font-weight:500;font-size:12px;text-align:left;padding:4px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#3a3024;color:#fff;padding:10px 18px;display:none;max-width:92vw;z-index:10}
 #warn{display:none;background:#fff3cd;padding:12px 16px}
 </style></head><body>
@@ -76,8 +76,12 @@ function films(){return `<div class="card"><h3>Wedding films</h3><p class="hint"
 function icon(k){upload('image/*',false,u=>D.icons[k]=u)}
 function reset(k){delete D.icons[k];mark();render()}
 function icons(){return `<div class="card"><h3>Quote builder icons</h3><p class="hint">Square PNGs with a transparent background work best.</p><div class="grid">${Object.entries(ICONS).map(([k,[n,p]])=>`<div class="ph"><p>${esc(n)}</p><img src="${esc(D.icons[k]||IC+p+'.png')}" alt=""><div><button onclick="icon('${k}')">Change</button>${D.icons[k]?`<button onclick="reset('${k}')">Default</button>`:''}</div></div>`).join('')}</div></div>`}
-function price(k,v){if(+v>0)D.quote.prices[k]=+v;else delete D.quote.prices[k];mark()}
-function prices(){return `<div class="card"><h3>Outstation extra (%)</h3><input type="number" min="0" value="${esc(D.quote.outstation)}" oninput="D.quote.outstation=+this.value;mark()"></div><p class="hint">Amounts in ₹. An empty box uses the default shown in grey.</p>`+PR.map(([t,items])=>`<div class="card"><h3>${t}</h3><table>${items.map(([k,l,d])=>`<tr><td>${l}</td><td><input type="number" min="0" aria-label="${t} ${l}" placeholder="${d}" value="${esc(D.quote.prices[k])}" oninput="price('${k}',this.value)"></td></tr>`).join('')}</table></div>`).join('')}
+const auto=(k,d)=>Math.round((D.quote.prices[k]||d)*(1+(+D.quote.outstation||0)/100));
+const DEF=Object.fromEntries(PR.flatMap(([t,i])=>i.map(([k,l,d])=>[k,d])));
+function price(o,k,v){const m=D.quote[o]||(D.quote[o]={});if(+v>0)m[k]=+v;else delete m[k];mark();refresh()}
+function refresh(){document.querySelectorAll('[data-out]').forEach(e=>e.placeholder=auto(e.dataset.out,DEF[e.dataset.out]))}
+function cell(o,k,label,ph,extra=''){return `<td><input type="number" min="0" aria-label="${label}" placeholder="${ph}" ${extra} value="${esc(D.quote[o]?.[k])}" oninput="price('${o}','${k}',this.value)"></td>`}
+function prices(){return `<div class="card"><h3>Outstation extra (%)</h3><p class="hint">Used only where an "Outside" box is empty.</p><input type="number" min="0" value="${esc(D.quote.outstation)}" oninput="D.quote.outstation=+this.value;mark();refresh()"></div><p class="hint">Amounts in ₹. Grey numbers are used when a box is empty.</p>`+PR.map(([t,items])=>`<div class="card"><h3>${t}</h3><table><tr><th></th><th>Hyderabad</th><th>Outside</th></tr>${items.map(([k,l,d])=>`<tr><td>${l}</td>${cell('prices',k,t+' '+l+' Hyderabad',d)}${cell('pricesOut',k,t+' '+l+' Outside',auto(k,d),`data-out="${k}"`)}</tr>`).join('')}</table></div>`).join('')}
 const VIEW={'Main images':()=>box('logo','Logo','Replaces the "Vertex" text. Transparent PNG.',false)+box('heroImages','Top banner','Add several for a slideshow. Wide photos work best.')+box('aboutPhoto','Studio photo','Shown beside "A story to tell".',false)+box('snapshot','Frames we love','The swipe strip.'),
 Galleries:()=>GAL.map(([k,n])=>box(k,n,'The first photo is the cover.')).join(''),Films:films,'Quote icons':icons,Prices:prices,
 Contact:()=>`<div class="card"><h3>WhatsApp number</h3><p class="hint">10 digits. Quotes and enquiries go here.</p><input type="tel" value="${esc(D.site.phone)}" oninput="D.site.phone=this.value;mark()"></div>`};
