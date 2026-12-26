@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;margin-bottom:28px;text-align:left}td{
 <script>
 
 /* ===== EDIT THESE ===== */
-const BIN='';            // your JSONBin bin ID
+const BIN='6b2f72e320bef432c74606e2';   // your JSONBin bin ID
 let OUTSTATION=10;       // % extra outside Hyderabad
 let D={site:{phone:'9000772225'},quote:{prices:{}}};
 
@@ -77,7 +77,7 @@ const rs=n=>'₹'+n.toLocaleString('en-IN');
 const N={tp:'Traditional Photo',tv:'Traditional Video',cp:'Candid Photo',cv:'Cinematic Video',dr:'Drone Services'};
 const IC='https://res.cloudinary.com/dho1zs3su/image/upload/v1791';
 const ICON={cp:'195360/Candid_Photo_p1hdy4',cv:'194895/Candid_Video_msb2ji',tp:'194895/Traditional_Photo_vfxe4l',tv:'194894/Traditional_Video_t76vj6',dr:'194895/Drone_ophiax',yes:'194895/yes_jyqgbo',no:'194894/no_x35obe',al:'194896/album-heirloom_mqkt6o'};
-const img=k=>`<img src="${IC+ICON[k]}.png" alt="">`;
+const img=k=>`<img src="${D.icons?.[k]?url(D.icons[k]):IC+ICON[k]+'.png'}" alt="">`;
 const icon=id=>{const k=id.split('_')[1];return img(id[0]==='a'?'al':ICON[k]?k:/v/.test(k)||id==='wt_cine'?'cv':id[0]==='l'?'tv':'cp')};
 const set=(p,o)=>Object.entries(o).map(([k,v])=>[p+'_'+k,N[k],v]);
 const five={tp:10000,tv:10000,cp:15000,cv:15000,dr:10000};
@@ -164,7 +164,7 @@ const url=u=>esc(encodeURI(u)),slot=(u,t='',x='')=>`<div class="slot" ${x} ${u?`
 let cat='wedding',timer;
 function show(k){cat=k;$('th').innerHTML=Object.entries(CATS).map(([c,n])=>slot(D[c]?.[0],n,`role="button" tabindex="0" onclick="show('${c}')" onkeydown="if(event.key==='Enter')this.click()"`).replace('class="slot"',`class="slot ${c===k?'on':''}"`)).join('');
 $('pn').innerHTML=(D[k]?.length?D[k]:Array(5).fill('')).map(u=>slot(u,u?'':'Coming soon')).join('')}
-function apply(){const put=(id,u)=>{if(u){$(id).style.backgroundImage=`url("${encodeURI(u)}")`}};
+function apply(){const ph=String(D.site?.phone||'').replace(/\D/g,'').slice(-10),tel=document.querySelector('[data-s="tel"]');if(ph){tel.href='tel:+91'+ph;tel.textContent='+91 '+ph}const put=(id,u)=>{if(u){$(id).style.backgroundImage=`url("${encodeURI(u)}")`}};
 const H=D.heroImages||[];put('hero',H[0]);clearInterval(timer);let n=0;if(H.length>1)timer=setInterval(()=>put('hero',H[++n%H.length]),6000);
 if(D.aboutPhoto?.[0]){put('ab',D.aboutPhoto[0]);$('ab').textContent=''}
 if(D.logo?.[0])document.querySelectorAll('[data-logo]').forEach(a=>a.innerHTML=`<img src="${url(D.logo[0])}" alt="Vertex">`);
