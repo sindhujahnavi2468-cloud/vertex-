@@ -1,105 +1,113 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vertex Wedding Photography | Hyderabad</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,500;1,600&family=Cormorant+SC:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<title>Build your quote | Vertex Wedding Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--cream:#FAF8F4;--warm:#F5F2EC;--sand:#EDE8DF;--brown:#2A1A0E;--gold:#A8844A;--rule:#DDD8CF}
-html{scroll-behavior:smooth;scroll-padding-top:120px}body{background:var(--cream);color:var(--brown);font:300 14px/1.8 Montserrat,sans-serif;overflow-x:hidden;scrollbar-width:none}body::-webkit-scrollbar{display:none}
-body.lock{overflow:hidden}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
-h1,h2{font-family:'Cormorant SC',serif;font-weight:600;text-transform:uppercase;line-height:1.1}h2{font-size:clamp(28px,4vw,52px);margin-bottom:16px}
-.s{background:center/cover var(--sand)}
-.btn{display:inline-block;background:var(--gold);color:#fff;border:0;padding:15px 40px;font:400 10px Montserrat;letter-spacing:3px;text-transform:uppercase;cursor:pointer}.btn.o{background:var(--brown)}
-#ent{position:fixed;inset:0;z-index:50;background:#000;transition:opacity 1s,visibility 1s}#ent.off{opacity:0;visibility:hidden}
-.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:100%;height:100%}
-.cell{background:#181310 center/cover;min-height:0;overflow:hidden}
-.door{grid-column:3;grid-row:2;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px;min-height:0;overflow:hidden}
-.logo{font:600 30px 'Cormorant SC',serif;display:block;text-align:center}.logo img{height:56px;margin:auto}
-.door .logo{color:#fff}.door .logo img{width:160px;height:auto;max-height:60%;object-fit:contain;filter:brightness(0) invert(1)}
-.door .btn{background:none;border:1px solid #fff;border-radius:0;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 26px}.door .btn:hover{background:#b8954f;border-color:#b8954f}
-nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--rule);padding:18px 24px 14px;text-align:center}
-.links{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:12px;font:12px 'Cormorant SC',serif;letter-spacing:2.5px;text-transform:uppercase}.links a:hover{color:var(--gold)}
-.hero{position:relative;aspect-ratio:3/2;overflow:hidden}#hi{position:absolute;inset:0;background-color:#181310;transition:background-image 1.4s}
-.ar{position:absolute;top:50%;width:44px;height:44px;border:1px solid #fff8;background:#0c090640;color:#fff;font-size:22px;cursor:pointer}
-section{padding:100px 60px;text-align:center;border-top:1px solid var(--rule)}.alt{background:var(--warm)}
-.head{font-size:clamp(34px,5.5vw,86px);margin-bottom:52px;text-align:left}.head i{font:italic 500 .85em 'Cormorant Garamond',serif;text-transform:none}
-.intro{display:grid;grid-template-columns:220px 1fr 220px;align-items:start;text-align:left}.tall{aspect-ratio:2/3}
-.txt{padding:0 52px;font:700 15px/2 'Libre Baskerville',serif}.txt p{margin-bottom:28px}.mob{display:none}
-.row{display:flex;overflow-x:auto;scrollbar-width:none}.row .s{flex:0 0 260px;aspect-ratio:2/3}
-.dark{background:#1C1C1C;padding:56px 0}.dark p{color:#fff8;font-size:9px;letter-spacing:4px;text-align:left;padding:0 32px 22px;text-transform:uppercase}
-.big{padding:44px 0}.big .row .s{flex-basis:380px;height:570px}
-.mag{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:260px 340px 260px;gap:3px}
-.quote{background:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;text-align:center;font:italic 13px 'Cormorant Garamond',serif}.quote b{font-size:clamp(22px,3vw,44px);line-height:1.1}
-#cine{position:relative;min-height:640px;display:grid;place-items:center;background:#0c0906;color:#FAF8F4;overflow:hidden;padding:70px 24px}
-#cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}#cine div{position:relative;max-width:700px}#cine h2{font-size:clamp(32px,6vw,72px)}#cine p{font:italic 700 15px/2.1 'Libre Baskerville',serif}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:900px;margin:44px auto 0}
-.card{border:0;background:none;cursor:pointer;color:var(--brown);font:11px 'Cormorant SC',serif;letter-spacing:2px;text-transform:uppercase}.card .s{display:block;aspect-ratio:3/4;margin-bottom:12px}
-#films .s{aspect-ratio:9/16;overflow:hidden}#films iframe,#films video{width:100%;height:100%;border:0;object-fit:cover}
-#box{position:fixed;inset:0;z-index:40;background:var(--cream);overflow-y:auto;padding:24px;display:none;text-align:center}#box.on{display:block}
-#gal{columns:3 260px;gap:10px;margin-top:24px}#gal img{width:100%;margin-bottom:10px}
-.form{max-width:600px;margin:30px auto 0;display:grid;gap:14px}input,textarea{width:100%;border:1px solid var(--rule);background:var(--warm);padding:14px 16px;font:16px Montserrat}
-footer{background:var(--brown);color:var(--cream);text-align:center;padding:50px 20px}footer .logo img{filter:brightness(0) invert(1)}
-@media(max-width:768px){.cols{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}.door{grid-column:2;grid-row:3;gap:12px}.door .logo img{width:100px}
-nav .logo img{height:40px}.links{font-size:10px;gap:8px 16px}section{padding:60px 24px}.head{font-size:clamp(26px,7vw,40px);margin-bottom:28px}
-.intro{display:block}.intro>.tall{display:none}.txt{padding:0;font-weight:400;font-size:13px}.txt .mob{display:block;margin-bottom:28px}
-.dark{padding:56px 0}.big{padding:44px 0}.row .s{flex-basis:180px}.big .row .s{flex-basis:260px;height:390px}
-.mag{grid-template-columns:1fr 1fr;grid-template-rows:none}.mag>*{aspect-ratio:3/4}.grid{grid-template-columns:1fr 1fr;gap:16px}}
-</style></head><body class="lock">
-
-<div id="ent"><div class="cols" id="cols"><div class="door"><span class="logo" data-logo>Vertex</span><button class="btn" id="enter">Enter</button></div></div></div>
-
-<nav><a class="logo" href="#top" data-logo>Vertex</a><div class="links"><a href="#top">Home</a><a href="#stories">Stories</a><a href="#films">Films</a><a href="/build-your-quote/">Build your quote</a><a href="#contact">Enquiry</a></div></nav>
-<header class="hero" id="top"><div id="hi" class="s"></div><button class="ar" id="prev" aria-label="Previous" style="left:24px">‹</button><button class="ar" id="next" aria-label="Next" style="right:24px">›</button></header>
-<section class="alt" id="about"><h2 class="head">A Modern Approach<br><i>to an</i> Age Old Tradition</h2><div class="intro"><div class="s tall" id="a1"></div><div class="txt"><div class="s tall mob" id="a3"></div><p>A wedding deserves to be told like a story. A glance across the mandapam, a parent’s quiet tears, a laugh nobody planned: we photograph your day the way it felt.</p><p>Based in Hyderabad, Vertex covers Andhra, Telangana and destination weddings, with candid and traditional photography and cinematic films.</p><a class="btn" href="/build-your-quote/">Build your quote</a></div><div class="s tall" id="a2"></div></div></section>
-<section class="dark"><p>Selected Frames</p><div class="row" id="strip"></div></section>
-<section class="big"><div class="row" id="mosaic"></div></section>
-<div class="mag" id="mag"></div>
-<section id="cine"><video id="bg" muted loop autoplay playsinline></video><div><h2>Soul + Cinema</h2><p>Light, ritual and motion, held in a film you will return to.</p></div></section>
-<section id="stories"><h2>Every Couple, a Poem</h2><p>Open a collection to see more.</p><div class="grid" id="st"></div></section>
-<section class="alt" id="films"><h2>Wedding Films</h2><div class="grid" id="fm"></div></section>
-<section id="contact"><h2>Tell us your story</h2><p>Share your date and venue with us on WhatsApp.</p><div class="form"><input id="cn" placeholder="Your name"><input id="cd" type="date" aria-label="Wedding date"><textarea id="cm" rows="3" placeholder="Venue and events"></textarea><button class="btn" id="send">Send on WhatsApp</button></div></section>
-
-<footer><span class="logo" data-logo>Vertex</span><p>Wedding Photography, Hyderabad</p><p><a id="tel" href="tel:+919000772225">+91 9000772225</a></p><p><a href="https://www.instagram.com/vertexweddingphotography/" target="_blank">Instagram</a></p><p>© 2026 Vertex Wedding Photography</p></footer>
-<div id="box"><button class="btn o" id="close">Close</button><h2 id="bt"></h2><div id="gal"></div></div>
-
+:root{--m:#6b5330;--r:#8f6f3a;--ink:#3a3024;--off:#f8f3ea}
+body{color:var(--ink);font:300 15px/1.7 Jost,sans-serif;background:var(--off)}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font-family:inherit}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.1;color:var(--m)}
+.logo{font:italic 30px/1 'DM Serif Display',serif;color:var(--m)}
+.btn{display:inline-block;background:var(--m);color:#fff;border:1px solid var(--m);padding:14px 34px;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:.3s}.btn:hover{background:var(--r)}
+.btn.o{background:0;color:var(--m)}.btn.o:hover{color:#fff;background:var(--m)}
+input{width:100%;border:1px solid #c5a05955;padding:13px 16px;font:16px Jost;background:#fff;color:var(--ink);border-radius:0}input:focus{outline:0;border-color:var(--m)}
+.form{max-width:600px;margin:auto;display:grid;gap:14px;width:100%}
+#qp{position:fixed;inset:0;background:var(--off);overflow-y:auto;--q:#c5a059}
+.qh{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #eadfca;display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:45%;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:#eadfca}.dots .d{background:var(--q)}
+.ql{display:grid;grid-template-columns:1fr 300px}.side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;background:#fff;border-left:1px solid #eadfca;padding:40px 28px;font-size:13px}
+.side div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eadfca}.side b{display:block;font:600 36px 'Cormorant Garamond';color:#8f6f3a;margin-top:20px}
+.qw{max-width:820px;width:100%;margin:auto;padding:56px 24px 120px;text-align:center}.qw h1{font-size:clamp(32px,5vw,50px);color:#3a3024}.sub{font:italic 19px 'Cormorant Garamond';color:#80705c;margin:10px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,200px));justify-content:center;gap:18px}
+.card{position:relative;background:#fff;border:1.5px solid #eadfca;border-radius:16px;padding:26px 12px;cursor:pointer;color:#8f6f3a;font-weight:500;box-shadow:0 2px 12px #6b53300f;transition:.28s}.card:hover{transform:translateY(-3px)}
+.card.on{border-color:var(--q);background:#fbf5e8}.card.on:after{content:'✓';position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--q);color:#fff;font-size:11px}
+.card img{width:72px;height:72px;object-fit:contain;margin:0 auto 12px}.card b{display:block;font-weight:500;font-size:13px;text-transform:uppercase;color:#3a3024}
+.qty{display:flex;justify-content:center;gap:14px;margin-top:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #eadfca;background:#fff;cursor:pointer}
+.nv{display:flex;justify-content:center;gap:14px;margin-top:36px}
+table{width:100%;border-collapse:collapse;margin-bottom:28px;text-align:left}td{padding:11px 6px;border-bottom:1px solid #eadfca}td:last-child{text-align:right}.cat td{text-align:left;font:600 21px 'Cormorant Garamond';color:var(--m)}
+.box{background:#fff;border:1px solid #eadfca;border-radius:10px;padding:22px;margin-bottom:18px;text-align:left}.box ul{padding-left:18px}.terms{max-height:170px;overflow-y:auto;font-size:13px}
+.acc{display:flex;justify-content:center;gap:10px;margin:20px 0}.acc input{width:20px}.err{min-height:24px;color:#C0392B;margin-top:14px}
+@media(max-width:900px){.ql{grid-template-columns:1fr}.side{display:none}.cards{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div id="qp"></div>
 <script>
 const BIN='6b2f72e320bef432c74606e2';
-const $=id=>document.getElementById(id);
-const CATS={prewedding:'Pre-Wedding',engagement:'Engagement',haldi:'Haldi & Mehendi',wedding:'Wedding Day',reception:'Receptions',candid:'Candid Portraits'};
-const url=(u,w=900)=>encodeURI(u).replace(/'/g,'%27').replace('/upload/',`/upload/f_auto,q_auto,w_${w},c_limit/`);
-const bg=(u,w)=>u?`style="background-image:url('${url(u,w)}')"`:'';
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let D={},phone='9000772225';
+let OUTSTATION=10;
+let D={site:{phone:'9000772225'},quote:{prices:{}}};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const url=u=>esc(encodeURI(u));
+const N={tp:'Traditional Photo',tv:'Traditional Video',cp:'Candid Photo',cv:'Cinematic Video',dr:'Drone Services'};
+const IC='https://res.cloudinary.com/dho1zs3su/image/upload/v1791';
+const ICON={cp:'195360/Candid_Photo_p1hdy4',cv:'194895/Candid_Video_msb2ji',tp:'194895/Traditional_Photo_vfxe4l',tv:'194894/Traditional_Video_t76vj6',dr:'194895/Drone_ophiax',yes:'194895/yes_jyqgbo',no:'194894/no_x35obe',al:'194896/album-heirloom_mqkt6o'};
+const img=k=>`<img src="${D.icons?.[k]?url(D.icons[k]):IC+ICON[k]+'.png'}" alt="">`;
+const icon=id=>{const k=id.split('_')[1];return img(id[0]==='a'?'al':ICON[k]?k:/v/.test(k)||id==='wt_cine'?'cv':id[0]==='l'?'tv':'cp')};
+const set=(p,o)=>Object.entries(o).map(([k,v])=>[p+'_'+k,N[k],v]);
+const five={tp:10000,tv:10000,cp:15000,cv:15000,dr:10000};
+const half=p=>[[p+'_fp','Full Day Photo',18000,'fp'],[p+'_fv','Full Day Video',18000,'fv'],[p+'_hp','Half Day Photo',10000,'hp'],[p+'_hv','Half Day Video',10000,'hv']];
+const E=(id,t,items,o)=>({id,t,items,...o});
+const S=[
+E('eng','Engagement',set('eng',five)),
+E('pk','Pellikoduku',half('pk'),{sub:'Groom ceremony: full day or half day'}),
+E('gh','Groom Haldi',set('gh',{cp:15000,cv:15000})),
+E('pt','Pellikoothuru',half('pt'),{sub:'Bride ceremony: full day or half day'}),
+E('bh','Bride Haldi',set('bh',{cp:15000,cv:15000})),
+E('rec','Reception',set('rec',five)),
+E('wed','Wedding',set('wed',{tp:15000,tv:15000,cp:20000,cv:20000,dr:10000}),{req:1}),
+E('vr','Vratham',set('vr',{tp:10000,tv:10000})),
+E('san','Sangeeth',set('san',{tv:10000,cp:15000,cv:15000,dr:10000}),{ask:'Is there a Sangeeth?',req:1}),
+E('meh','Mehandi',set('meh',{tv:10000,cp:15000}),{ask:'Is there a Mehandi?',req:1}),
+E('x1','Additional Event',set('x1',five),{ask:'Any additional events?',name:1,req:1}),
+E('x2','Second Additional Event',set('x2',five),{ask:'Add a second additional event?',name:1,req:1,after:'x1'}),
+E('al','Traditional Album',[['al_trad','40 Sheet Premium Album',10000]],{ask:'Need a traditional album?',req:1}),
+E('ls','Live Streaming',['Engagement','Reception','Sangeeth','Wedding'].map(n=>['ls_'+n,n,10000]),{ask:'Live streaming?',sub:'Up to 5 hours per event',noqty:1,req:1}),
+E('pre','Pre-wedding Shoot',[['pre_p','Only Photos',20000],['pre_pv','Photos & Videos',40000]],{ask:'Pre-wedding shoot?',one:1,req:1}),
+E('wt','Wedding Film Style',[['wt_doc','Documentary',0],['wt_cine','Cinematic',0]],{one:1,req:1})];
+let loc='',i=0,sel={},ans={},info={};
+const hyd=x=>+(D.quote.prices?.[x[0]]||x[2]);
+const price=x=>loc==='o'?+(D.quote.pricesOut?.[x[0]]||Math.round(hyd(x)*(1+OUTSTATION/100))):hyd(x);
+const pages=()=>{const p=[{k:'loc'}];S.forEach(e=>{if(e.after&&ans[e.after]!=='y')return;if(e.ask)p.push({k:'ask',e});if(!e.ask||ans[e.id]==='y')p.push({k:'pick',e})});p.push({k:'info'},{k:'sum'});return p};
+const active=e=>(!e.ask||ans[e.id]==='y')&&(!e.after||ans[e.after]==='y');
+const title=e=>e.name&&info[e.id]?info[e.id]:e.t;
+const lines=()=>S.filter(active).flatMap(e=>e.items.filter(x=>sel[x[0]]).map(x=>({e,id:x[0],n:x[1],q:sel[x[0]],a:price(x)*sel[x[0]]})));
+const total=()=>lines().reduce((s,l)=>s+l.a,0);
+function closeQ(){location.href='../'}
 
-function enter(){$('ent').classList.add('off');document.body.classList.remove('lock');try{sessionStorage.setItem('vx_in',1)}catch(e){}}
-$('enter').onclick=enter;
-try{if(sessionStorage.getItem('vx_in')||location.hash)enter()}catch(e){}
+function draw(keep){const P=pages(),p=P[i],e=p.e,y=$('qp').scrollTop;let h='';
+const head=(t,s)=>`<h1>${esc(t)}</h1><p class="sub">${s||''}</p>`;
+const card=(on,fn,label,extra='',pic='')=>`<div class="card ${on?'on':''}" onclick="${fn}" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()">${pic}<b>${label}</b>${extra}</div>`;
+if(p.k==='loc')h=head('Is your wedding in Hyderabad?','Prices depend on where we travel.')+`<div class="cards">${card(loc==='l',"setLoc('l')",'Yes, Hyderabad','incl. Secunderabad')}${card(loc==='o',"setLoc('o')",'No, outside Hyderabad','Travel pricing applies')}</div>`+(loc==='o'?`<div class="form" style="margin-top:24px"><input id="pl" placeholder="Enter your wedding location (city / town)" aria-label="Wedding location" value="${esc(info.place)}" oninput="info.place=this.value" onkeydown="if(event.key==='Enter')next()"></div>`:'');
+else if(p.k==='ask')h=head(e.ask)+`<div class="cards">${card(ans[e.id]==='y',`yn('${e.id}','y')`,'Yes','',img('yes'))}${card(ans[e.id]==='n',`yn('${e.id}','n')`,'No','',img('no'))}</div>`;
+else if(p.k==='pick')h=head(title(e),e.sub||'Choose your coverage')+(e.name?`<div class="form" style="margin-bottom:24px"><input placeholder="Event name" value="${esc(info[e.id])}" oninput="info['${e.id}']=this.value"></div>`:'')+`<div class="cards">${e.items.map(x=>{const q=sel[x[0]];return card(q,`tog('${x[0]}')`,x[1],(price(x)?rs(price(x)):'')+(q&&!e.one&&!e.noqty?`<div class="qty" onclick="event.stopPropagation()"><button onclick="qty('${x[0]}',-1)">−</button>${q}<button onclick="qty('${x[0]}',1)">+</button></div>`:''),icon(x[0]))}).join('')}</div>`;
+else if(p.k==='info')h=head('Your wedding details','Almost done')+`<div class="form">${[['name','Your full name','text'],['date','Wedding date','date'],['venue','Venue and city','text'],['phone','10-digit phone number','tel'],['email','Email address','email']].map(f=>`<label style="text-align:left">${f[1]}<input type="${f[2]}" value="${esc(info[f[0]])}" oninput="info['${f[0]}']=this.value"></label>`).join('')}</div>`;
+else h=summary();
+$('qp').innerHTML=`<div class="qh"><span class="logo">Vertex</span><div class="dots">${P.map((_,n)=>`<i class="${n<=i?'d':''}"></i>`).join('')}</div><button class="btn o" onclick="closeQ()">Close</button></div><div class="ql"><main class="qw">${h}<p class="err" id="er"></p><div class="nv">${i&&p.k!=='sum'?'<button class="btn o" onclick="back()">Back</button>':''}${p.k==='sum'?'':'<button class="btn" onclick="next()">Next →</button>'}</div><p style="margin-top:24px">Estimated total: <strong>${rs(total())}</strong></p></main><aside class="side"><h3>Your quote</h3>${lines().map(l=>`<div><span>${esc(title(l.e))} · ${l.n}${l.q>1?' ×'+l.q:''}</span><span>${rs(l.a)}</span></div>`).join('')||'<p>Pick a service and it appears here.</p>'}<b>${rs(total())}</b></aside></div>`;$('qp').scrollTop=keep?y:0}
 
-function open_(k){$('bt').textContent=CATS[k];$('gal').innerHTML=(D[k]||[]).map(u=>`<img src="${url(u)}" alt="" loading="lazy">`).join('')||'<p>Photos coming soon.</p>';$('box').className='on';document.body.classList.add('lock')}
-$('close').onclick=()=>{$('box').className='';document.body.classList.remove('lock')};
+function summary(){const L=lines();let last,rows='';L.forEach(l=>{if(l.e!==last){rows+=`<tr class="cat"><td colspan="2">${esc(title(l.e))}</td></tr>`;last=l.e}rows+=`<tr><td>${l.n}${l.q>1?' × '+l.q:''}</td><td>${l.a?rs(l.a):'Included'}</td></tr>`});
+const has=r=>L.some(l=>r.test(l.id));
+const del=['Total raw footage','100+ edited highlight pictures link for each event',has(/_cv$|pre_pv|wt_cine/)&&'4K cinematic teaser',has(/_(tv|fv|hv)$/)&&'4K full-length traditional videos'].filter(Boolean);
+const terms=['All deliverables are provided within 60–75 days.','Client provides the hard disks for the data.','Client arranges accommodation and travel for outstation events.','We retain copyright of all images and may use them in our portfolio, samples, promotions, contests, exhibitions, editorials and website.','Pellikoothuru and Pellikoduku half day is 4–6 hours. Extra charges apply beyond the booked duration.','On the wedding day, coverage starts at the venue, not from home.','90% is payable by the last event and the remaining 10% after the album design is completed.'];
+const li=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+return `<h1>Your quote</h1><p class="sub">${loc==='o'?'Outside Hyderabad':'In Hyderabad'}</p><table>${rows}<tr class="cat"><td>Total</td><td><strong>${rs(total())}</strong></td></tr></table>
+<div class="box"><h3>Standard deliverables</h3>${li(del)}</div><div class="box terms">${li(terms)}</div>
+<label class="acc"><input type="checkbox" id="ok"> I accept the terms and conditions</label><button class="btn" style="width:100%" onclick="send()">Send via WhatsApp</button><p style="margin-top:16px"><a href="#" onclick="back();return false">Edit quote selections</a></p>`}
 
-function render(){
-const all=Object.keys(CATS).flatMap(k=>D[k]||[]),snap=D.snapshot?.length?D.snapshot:all;
-const pool=all.length?all:snap,pick=(list,n,off=0)=>Array.from({length:n},(_,i)=>list.length?list[(i+off)%list.length]:'');
-const E=D.entranceFrames?.length?D.entranceFrames:pool;
-$('cols').querySelectorAll('.cell').forEach(c=>c.remove());
-pick(E,14).forEach(u=>{const c=document.createElement('div');c.className='cell';if(u)c.style.backgroundImage=`url('${url(u,600)}')`;$('cols').appendChild(c)});
-const H=(D.heroImages?.length?D.heroImages:snap).filter(Boolean);let n=0;
-const hero=d=>{if(!H.length)return;n=(n+d+H.length)%H.length;$('hi').style.backgroundImage=`url('${url(H[n],2000)}')`};
-hero(0);$('prev').onclick=()=>hero(-1);$('next').onclick=()=>hero(1);
-[['a1',D.aboutPhoto?.[0]||pool[0]],['a2',pool[1]],['a3',D.aboutPhoto?.[0]||pool[0]]].forEach(([id,u])=>{if(u)$(id).style.backgroundImage=`url('${url(u)}')`});
-const cells=(l,w)=>l.map(u=>`<div class="s" ${bg(u,w)}></div>`);
-$('strip').innerHTML=cells(pick(snap,10),600).join('');
-$('mosaic').innerHTML=cells(pick(pool,10,5),900).join('');
-const m=cells(pick(pool,14,2),700);m.splice(7,0,'<div class="quote">a growing archive of<b>“Stories<br>Worth Keeping”</b>wedding frames</div>');$('mag').innerHTML=m.join('');
-$('st').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="card" data-k="${k}"><span class="s" ${bg(D[k]?.[0],600)}></span>${v}</button>`).join('');
-$('st').querySelectorAll('button').forEach(b=>b.onclick=()=>open_(b.dataset.k));
-const V=D.videos||[],file=V.find(v=>v.type!=='yt'&&v.url);if(file)$('bg').src=encodeURI(file.url);
-$('fm').innerHTML=(V.length?V:[{},{},{}]).map(v=>`<div class="s">${v.type==='yt'?`<iframe src="https://www.youtube.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe>`:v.url?`<video src="${esc(encodeURI(v.url))}" controls playsinline preload="metadata"></video>`:'<p style="margin-top:80%">Film coming soon</p>'}</div>`).join('');
-if(D.logo?.[0])document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=`<img src="${url(D.logo[0],400)}" alt="Vertex">`);
-const p=String(D.site?.phone||'').replace(/\D/g,'').slice(-10);if(p){phone=p;$('tel').href='tel:+91'+p;$('tel').textContent='+91 '+p}
-}
-$('send').onclick=()=>window.open(`https://wa.me/91${phone}?text=`+encodeURIComponent(`Enquiry for Vertex\nName: ${$('cn').value}\nDate: ${$('cd').value}\nDetails: ${$('cm').value}`),'_blank');
-render();
-fetch(`https://api.jsonbin.io/v3/b/${BIN}/latest`).then(r=>r.json()).then(j=>{D=j.record||{};render()}).catch(()=>{});
+const err=m=>$('er').textContent=m;
+function setLoc(v){loc=v;if(v==='l'){i++;draw()}else{draw(1);$('pl').focus()}}
+function yn(id,v){ans[id]=v;i++;draw()}
+function tog(id){const e=S.find(e=>e.items.some(x=>x[0]===id));if(sel[id])delete sel[id];else{if(e.one)e.items.forEach(x=>delete sel[x[0]]);const m=id.match(/_([fh])([pv])$/);if(m)delete sel[id.slice(0,-2)+(m[1]==='f'?'h':'f')+m[2]];sel[id]=1}draw(1)}
+function qty(id,d){sel[id]+=d;if(sel[id]<1)delete sel[id];draw(1)}
+function back(){i--;draw()}
+function next(){const p=pages()[i],e=p.e;
+if(p.k==='loc'&&!loc)return err('Please choose a location.');
+if(p.k==='loc'&&loc==='o'&&!info.place?.trim())return err('Please enter your wedding location.');
+if(p.k==='ask'&&!ans[e.id])return err('Please choose Yes or No.');
+if(p.k==='pick'){if(e.req&&!e.items.some(x=>sel[x[0]]))return err('Please select at least one option.');if(e.name&&!info[e.id]?.trim())return err('Please type the event name.')}
+if(p.k==='info'){if(!['name','date','venue','email'].every(k=>info[k]?.trim()))return err('Please fill in all the details.');if(!/^(\+?91)?[6-9]\d{9}$/.test((info.phone||'').replace(/[\s-]/g,'')))return err('Please enter a valid 10-digit phone number.')}
+i++;draw()}
+function send(){if(!$('ok').checked)return err('Please accept the terms to continue.');
+const m=`*VERTEX WEDDING PHOTOGRAPHY — QUOTE*\n\nName: ${info.name}\nPhone: ${info.phone}\nEmail: ${info.email}\nDate: ${info.date}\nVenue: ${info.venue}\nLocation: ${loc==='l'?'Hyderabad':'Outside Hyderabad - '+info.place.trim()}\n\n${lines().map(l=>`• ${title(l.e)}: ${l.n} × ${l.q} ${l.a?rs(l.a):''}`).join('\n')}\n\n*TOTAL: ${rs(total())}*`;
+window.open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank')}
+draw();
+fetch(`https://api.jsonbin.io/v3/b/${BIN}/latest`).then(r=>r.json()).then(j=>{const r=j.record||{};D={...D,...r,quote:{...D.quote,...r.quote}};if(D.quote.outstation!=null)OUTSTATION=+D.quote.outstation;draw(1)}).catch(()=>{});
 </script></body></html>
