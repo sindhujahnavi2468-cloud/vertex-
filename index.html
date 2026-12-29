@@ -1,60 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vertex Wedding Photography | Hyderabad</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,500;1,600&family=Cormorant+SC:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--iv:#fbf8f2;--sand:#f1e9da;--gold:#b8954f;--br:#5b4527;--ink:#2e261c}
-html{scroll-behavior:smooth;scroll-padding-top:130px}body{background:var(--iv);color:var(--ink);font:300 15px/1.8 Jost,sans-serif;overflow-x:hidden}
+:root{--cream:#FAF8F4;--warm:#F5F2EC;--sand:#EDE8DF;--brown:#2A1A0E;--gold:#A8844A;--rule:#DDD8CF}
+html{scroll-behavior:smooth;scroll-padding-top:120px}body{background:var(--cream);color:var(--brown);font:300 14px/1.8 Montserrat,sans-serif;overflow-x:hidden;scrollbar-width:none}body::-webkit-scrollbar{display:none}
 body.lock{overflow:hidden}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
-h1,h2{font-family:'DM Serif Display',serif;font-weight:400;color:var(--br);line-height:1.12}h2{font-size:clamp(34px,5vw,64px);margin-bottom:16px}
+h1,h2{font-family:'Cormorant SC',serif;font-weight:600;text-transform:uppercase;line-height:1.1}h2{font-size:clamp(28px,4vw,52px);margin-bottom:16px}
 .s{background:center/cover var(--sand)}
-.btn{display:inline-block;border:1px solid var(--br);background:var(--br);color:#fff;padding:13px 30px;border-radius:99px;font:400 14px Jost;cursor:pointer}.btn.o{background:none;color:var(--br)}
-#ent{position:fixed;inset:0;z-index:50;background:var(--sand);transition:opacity .8s,visibility .8s}#ent.off{opacity:0;visibility:hidden}
-.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;height:100%;overflow:hidden}
-.col{display:flex;flex-direction:column;animation:up 40s linear infinite}.col:nth-child(even){animation-direction:reverse}.col .s{aspect-ratio:2/3;margin-bottom:10px;flex:none;background-color:#e2d3b4}
-@keyframes up{to{transform:translateY(-50%)}}
-.door{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:260px;padding:64px 20px 36px;background:var(--iv);border-radius:200px 200px 0 0;text-align:center;box-shadow:0 20px 60px #0004}
-.logo{font:italic 32px/1.1 'DM Serif Display';color:var(--br);display:block;text-align:center}.logo img{height:54px;margin:auto}
-.door .logo{margin-bottom:24px}
-nav{position:sticky;top:0;z-index:20;background:var(--iv);border-bottom:1px solid #b8954f44;padding:14px;text-align:center}
-.links{display:flex;gap:8px 26px;justify-content:center;flex-wrap:wrap;margin-top:8px}.links a:hover{color:var(--gold)}
-.hero{margin:16px;height:78svh;min-height:420px;position:relative;border-radius:240px 240px 0 0;overflow:hidden}
-#hi{position:absolute;inset:0;transition:background-image 1.4s}
-section{padding:90px 6vw;text-align:center}.alt{background:var(--sand)}
-.intro{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:48px;align-items:center}
-.arch{aspect-ratio:2/3;border-radius:999px 999px 0 0}
-.row{display:flex;gap:14px;overflow-x:auto;padding:0 6vw 50px;scrollbar-width:none;align-items:flex-start}.row .s{flex:0 0 240px;aspect-ratio:2/3}.row .s:nth-child(even){margin-top:44px;border-radius:999px 999px 0 0}
-.mag{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:6px;padding:6px}.mag .s:nth-child(1),.mag .s:nth-child(6){grid-row:span 2}
-.quote{display:flex;flex-direction:column;justify-content:center;background:var(--br);color:#fff;padding:20px;grid-column:span 2;font:italic clamp(22px,3vw,40px)/1.3 'DM Serif Display'}
-#cine{position:relative;min-height:75vh;display:grid;place-items:center;background:#3b2e1c;color:#fff;overflow:hidden}
-#cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}#cine div{position:relative;max-width:620px}#cine h2{color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:36px auto 0}
-.grid .s{aspect-ratio:3/4;border:0;cursor:pointer;font:italic 20px 'DM Serif Display';color:var(--br);display:flex;align-items:flex-end;justify-content:center;padding:14px;box-shadow:inset 0 -90px 50px -40px #fbf8f2ee}
+.btn{display:inline-block;background:var(--gold);color:#fff;border:0;padding:15px 40px;font:400 10px Montserrat;letter-spacing:3px;text-transform:uppercase;cursor:pointer}.btn.o{background:var(--brown)}
+#ent{position:fixed;inset:0;z-index:50;background:#000;transition:opacity 1s,visibility 1s}#ent.off{opacity:0;visibility:hidden}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:100%;height:100%}
+.cell{background:#181310 center/cover;min-height:0;overflow:hidden}
+.door{grid-column:3;grid-row:2;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px;min-height:0;overflow:hidden}
+.logo{font:600 30px 'Cormorant SC',serif;display:block;text-align:center}.logo img{height:56px;margin:auto}
+.door .logo{color:#fff}.door .logo img{width:160px;height:auto;max-height:60%;object-fit:contain;filter:brightness(0) invert(1)}
+.door .btn{background:none;border:1px solid #fff;border-radius:0;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 26px}.door .btn:hover{background:#b8954f;border-color:#b8954f}
+nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--rule);padding:18px 24px 14px;text-align:center}
+.links{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:12px;font:12px 'Cormorant SC',serif;letter-spacing:2.5px;text-transform:uppercase}.links a:hover{color:var(--gold)}
+.hero{position:relative;aspect-ratio:3/2;overflow:hidden}#hi{position:absolute;inset:0;background-color:#181310;transition:background-image 1.4s}
+.ar{position:absolute;top:50%;width:44px;height:44px;border:1px solid #fff8;background:#0c090640;color:#fff;font-size:22px;cursor:pointer}
+section{padding:100px 60px;text-align:center;border-top:1px solid var(--rule)}.alt{background:var(--warm)}
+.head{font-size:clamp(34px,5.5vw,86px);margin-bottom:52px;text-align:left}.head i{font:italic 500 .85em 'Cormorant Garamond',serif;text-transform:none}
+.intro{display:grid;grid-template-columns:220px 1fr 220px;align-items:start;text-align:left}.tall{aspect-ratio:2/3}
+.txt{padding:0 52px;font:700 15px/2 'Libre Baskerville',serif}.txt p{margin-bottom:28px}.mob{display:none}
+.row{display:flex;overflow-x:auto;scrollbar-width:none}.row .s{flex:0 0 260px;aspect-ratio:2/3}
+.dark{background:#1C1C1C;padding:56px 0}.dark p{color:#fff8;font-size:9px;letter-spacing:4px;text-align:left;padding:0 32px 22px;text-transform:uppercase}
+.big{padding:44px 0}.big .row .s{flex-basis:380px;height:570px}
+.mag{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:260px 340px 260px;gap:3px}
+.quote{background:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;text-align:center;font:italic 13px 'Cormorant Garamond',serif}.quote b{font-size:clamp(22px,3vw,44px);line-height:1.1}
+#cine{position:relative;min-height:640px;display:grid;place-items:center;background:#0c0906;color:#FAF8F4;overflow:hidden;padding:70px 24px}
+#cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}#cine div{position:relative;max-width:700px}#cine h2{font-size:clamp(32px,6vw,72px)}#cine p{font:italic 700 15px/2.1 'Libre Baskerville',serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:900px;margin:44px auto 0}
+.card{border:0;background:none;cursor:pointer;color:var(--brown);font:11px 'Cormorant SC',serif;letter-spacing:2px;text-transform:uppercase}.card .s{display:block;aspect-ratio:3/4;margin-bottom:12px}
 #films .s{aspect-ratio:9/16;overflow:hidden}#films iframe,#films video{width:100%;height:100%;border:0;object-fit:cover}
-#box{position:fixed;inset:0;z-index:40;background:#fbf8f2;overflow-y:auto;padding:24px;display:none;text-align:center}#box.on{display:block}
+#box{position:fixed;inset:0;z-index:40;background:var(--cream);overflow-y:auto;padding:24px;display:none;text-align:center}#box.on{display:block}
 #gal{columns:3 260px;gap:10px;margin-top:24px}#gal img{width:100%;margin-bottom:10px}
-.form{max-width:560px;margin:30px auto 0;display:grid;gap:14px}input,textarea{width:100%;border:0;border-bottom:1px solid var(--gold);background:none;padding:12px 2px;font:300 16px Jost;color:var(--ink)}
-footer{background:var(--br);color:#fbf8f2;text-align:center;padding:60px 20px}footer .logo{color:#fbf8f2}
-@media(max-width:800px){.cols{grid-template-columns:repeat(3,1fr)}.col:nth-child(n+4){display:none}section{padding:60px 22px}.intro{grid-template-columns:1fr 1fr;gap:18px}.intro>div:nth-child(2){grid-column:1/-1;order:-1}.hero{height:65svh;margin:10px;border-radius:180px 180px 0 0}.row .s{flex-basis:175px}.mag{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.grid{grid-template-columns:1fr 1fr;gap:12px}.links{font-size:13px;gap:4px 16px}}
-@media(prefers-reduced-motion:reduce){.col{animation:none}}
+.form{max-width:600px;margin:30px auto 0;display:grid;gap:14px}input,textarea{width:100%;border:1px solid var(--rule);background:var(--warm);padding:14px 16px;font:16px Montserrat}
+footer{background:var(--brown);color:var(--cream);text-align:center;padding:50px 20px}footer .logo img{filter:brightness(0) invert(1)}
+@media(max-width:768px){.cols{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}.door{grid-column:2;grid-row:3;gap:12px}.door .logo img{width:100px}
+nav .logo img{height:40px}.links{font-size:10px;gap:8px 16px}section{padding:60px 24px}.head{font-size:clamp(26px,7vw,40px);margin-bottom:28px}
+.intro{display:block}.intro>.tall{display:none}.txt{padding:0;font-weight:400;font-size:13px}.txt .mob{display:block;margin-bottom:28px}
+.dark{padding:56px 0}.big{padding:44px 0}.row .s{flex-basis:180px}.big .row .s{flex-basis:260px;height:390px}
+.mag{grid-template-columns:1fr 1fr;grid-template-rows:none}.mag>*{aspect-ratio:3/4}.grid{grid-template-columns:1fr 1fr;gap:16px}}
 </style></head><body class="lock">
 
-<div id="ent"><div class="cols" id="cols"></div><div class="door"><span class="logo" data-logo>Vertex</span><button class="btn" id="enter">Enter</button></div></div>
+<div id="ent"><div class="cols" id="cols"><div class="door"><span class="logo" data-logo>Vertex</span><button class="btn" id="enter">Enter</button></div></div></div>
 
-<nav><a class="logo" href="#top" data-logo>Vertex</a><div class="links"><a href="#about">About</a><a href="#stories">Stories</a><a href="#films">Films</a><a href="/build-your-quote/">Build your quote</a><a href="#contact">Enquiry</a></div></nav>
-<header class="hero s" id="top"><div id="hi" class="s"></div></header>
-
-<section class="intro" id="about"><div class="s arch" id="a1"></div><div><h2>Every wedding has its own telling</h2><p>A glance across the mandapam, a parent’s quiet tears, a laugh nobody planned. We photograph your day the way it felt, across Hyderabad, Andhra, Telangana and destination weddings.</p><p style="margin-top:24px"><a class="btn" href="/build-your-quote/">Build your quote</a></p></div><div class="s arch" id="a2"></div></section>
-
-<div class="row" id="strip"></div>
+<nav><a class="logo" href="#top" data-logo>Vertex</a><div class="links"><a href="#top">Home</a><a href="#stories">Stories</a><a href="#films">Films</a><a href="/build-your-quote/">Build your quote</a><a href="#contact">Enquiry</a></div></nav>
+<header class="hero" id="top"><div id="hi" class="s"></div><button class="ar" id="prev" aria-label="Previous" style="left:24px">‹</button><button class="ar" id="next" aria-label="Next" style="right:24px">›</button></header>
+<section class="alt" id="about"><h2 class="head">A Modern Approach<br><i>to an</i> Age Old Tradition</h2><div class="intro"><div class="s tall" id="a1"></div><div class="txt"><div class="s tall mob" id="a3"></div><p>A wedding deserves to be told like a story. A glance across the mandapam, a parent’s quiet tears, a laugh nobody planned: we photograph your day the way it felt.</p><p>Based in Hyderabad, Vertex covers Andhra, Telangana and destination weddings, with candid and traditional photography and cinematic films.</p><a class="btn" href="/build-your-quote/">Build your quote</a></div><div class="s tall" id="a2"></div></div></section>
+<section class="dark"><p>Selected Frames</p><div class="row" id="strip"></div></section>
+<section class="big"><div class="row" id="mosaic"></div></section>
 <div class="mag" id="mag"></div>
-
-<section id="cine"><video id="bg" muted loop autoplay playsinline></video><div><h2>Light, ritual, motion</h2><p>Candid and traditional photography, with cinematic and documentary wedding films.</p></div></section>
-
-<section id="stories"><h2>Moments by ceremony</h2><p>Open a collection to see more.</p><div class="grid" id="st"></div></section>
-<section class="alt" id="films"><h2>Love in motion</h2><div class="grid" id="fm"></div></section>
-
+<section id="cine"><video id="bg" muted loop autoplay playsinline></video><div><h2>Soul + Cinema</h2><p>Light, ritual and motion, held in a film you will return to.</p></div></section>
+<section id="stories"><h2>Every Couple, a Poem</h2><p>Open a collection to see more.</p><div class="grid" id="st"></div></section>
+<section class="alt" id="films"><h2>Wedding Films</h2><div class="grid" id="fm"></div></section>
 <section id="contact"><h2>Tell us your story</h2><p>Share your date and venue with us on WhatsApp.</p><div class="form"><input id="cn" placeholder="Your name"><input id="cd" type="date" aria-label="Wedding date"><textarea id="cm" rows="3" placeholder="Venue and events"></textarea><button class="btn" id="send">Send on WhatsApp</button></div></section>
 
 <footer><span class="logo" data-logo>Vertex</span><p>Wedding Photography, Hyderabad</p><p><a id="tel" href="tel:+919000772225">+91 9000772225</a></p><p><a href="https://www.instagram.com/vertexweddingphotography/" target="_blank">Instagram</a></p><p>© 2026 Vertex Wedding Photography</p></footer>
@@ -67,7 +69,7 @@ const CATS={prewedding:'Pre-Wedding',engagement:'Engagement',haldi:'Haldi & Mehe
 const url=(u,w=900)=>encodeURI(u).replace(/'/g,'%27').replace('/upload/',`/upload/f_auto,q_auto,w_${w},c_limit/`);
 const bg=(u,w)=>u?`style="background-image:url('${url(u,w)}')"`:'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let D={},timer,phone='9000772225';
+let D={},phone='9000772225';
 
 function enter(){$('ent').classList.add('off');document.body.classList.remove('lock');try{sessionStorage.setItem('vx_in',1)}catch(e){}}
 $('enter').onclick=enter;
@@ -79,12 +81,18 @@ $('close').onclick=()=>{$('box').className='';document.body.classList.remove('lo
 function render(){
 const all=Object.keys(CATS).flatMap(k=>D[k]||[]),snap=D.snapshot?.length?D.snapshot:all;
 const pool=all.length?all:snap,pick=(list,n,off=0)=>Array.from({length:n},(_,i)=>list.length?list[(i+off)%list.length]:'');
-$('cols').innerHTML=[0,1,2,3,4].map(c=>{const t=pick(pool,4,c*4).map(u=>`<div class="s" ${bg(u,500)}></div>`).join('');return `<div class="col">${t+t}</div>`}).join('');
-const H=D.heroImages?.length?D.heroImages:pick(pool,3);let n=0;const hero=()=>{if(H[0])$('hi').style.backgroundImage=`url('${url(H[n++%H.length],2000)}')`};clearInterval(timer);hero();if(H.length>1)timer=setInterval(hero,5000);
-[['a1',D.aboutPhoto?.[0]||pool[0]],['a2',pool[1]]].forEach(([id,u])=>{if(u)$(id).style.backgroundImage=`url('${url(u)}')`});
-$('strip').innerHTML=pick(snap,10).map(u=>`<div class="s" ${bg(u,600)}></div>`).join('');
-const m=pick(pool,10,2).map(u=>`<div class="s" ${bg(u,800)}></div>`);m.splice(4,0,'<div class="quote">“Held the way you lived it”</div>');$('mag').innerHTML=m.join('');
-$('st').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="s" data-k="${k}" ${bg(D[k]?.[0],600)}>${v}</button>`).join('');
+const E=D.entranceFrames?.length?D.entranceFrames:pool;
+$('cols').querySelectorAll('.cell').forEach(c=>c.remove());
+pick(E,14).forEach(u=>{const c=document.createElement('div');c.className='cell';if(u)c.style.backgroundImage=`url('${url(u,600)}')`;$('cols').appendChild(c)});
+const H=(D.heroImages?.length?D.heroImages:snap).filter(Boolean);let n=0;
+const hero=d=>{if(!H.length)return;n=(n+d+H.length)%H.length;$('hi').style.backgroundImage=`url('${url(H[n],2000)}')`};
+hero(0);$('prev').onclick=()=>hero(-1);$('next').onclick=()=>hero(1);
+[['a1',D.aboutPhoto?.[0]||pool[0]],['a2',pool[1]],['a3',D.aboutPhoto?.[0]||pool[0]]].forEach(([id,u])=>{if(u)$(id).style.backgroundImage=`url('${url(u)}')`});
+const cells=(l,w)=>l.map(u=>`<div class="s" ${bg(u,w)}></div>`);
+$('strip').innerHTML=cells(pick(snap,10),600).join('');
+$('mosaic').innerHTML=cells(pick(pool,10,5),900).join('');
+const m=cells(pick(pool,14,2),700);m.splice(7,0,'<div class="quote">a growing archive of<b>“Stories<br>Worth Keeping”</b>wedding frames</div>');$('mag').innerHTML=m.join('');
+$('st').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="card" data-k="${k}"><span class="s" ${bg(D[k]?.[0],600)}></span>${v}</button>`).join('');
 $('st').querySelectorAll('button').forEach(b=>b.onclick=()=>open_(b.dataset.k));
 const V=D.videos||[],file=V.find(v=>v.type!=='yt'&&v.url);if(file)$('bg').src=encodeURI(file.url);
 $('fm').innerHTML=(V.length?V:[{},{},{}]).map(v=>`<div class="s">${v.type==='yt'?`<iframe src="https://www.youtube.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe>`:v.url?`<video src="${esc(encodeURI(v.url))}" controls playsinline preload="metadata"></video>`:'<p style="margin-top:80%">Film coming soon</p>'}</div>`).join('');
