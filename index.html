@@ -48,14 +48,14 @@ nav .logo img{height:40px}.links{font-size:10px;gap:8px 16px}section{padding:60p
 
 <div id="ent"><div class="cols" id="cols"><div class="door"><span class="logo" data-logo>Vertex</span><button class="btn" id="enter">Enter</button></div></div></div>
 
-<nav><a class="logo" href="#top" data-logo>Vertex</a><div class="links"><a href="#top">Home</a><a href="#stories">Stories</a><a href="#films">Films</a><a href="/build-your-quote/">Build your quote</a><a href="#contact">Enquiry</a></div></nav>
+<nav><a class="logo" href="#top" data-logo>Vertex</a><div class="links"><a href="#top">Home</a><a href="stories.html">Stories</a><a href="#films">Films</a><a href="build-your-quote/">Build your quote</a><a href="#contact">Enquiry</a></div></nav>
 <header class="hero" id="top"><div id="hi" class="s"></div><button class="ar" id="prev" aria-label="Previous" style="left:24px">‹</button><button class="ar" id="next" aria-label="Next" style="right:24px">›</button></header>
-<section class="alt" id="about"><h2 class="head">A Modern Approach<br><i>to an</i> Age Old Tradition</h2><div class="intro"><div class="s tall" id="a1"></div><div class="txt"><div class="s tall mob" id="a3"></div><p>A wedding deserves to be told like a story. A glance across the mandapam, a parent’s quiet tears, a laugh nobody planned: we photograph your day the way it felt.</p><p>Based in Hyderabad, Vertex covers Andhra, Telangana and destination weddings, with candid and traditional photography and cinematic films.</p><a class="btn" href="/build-your-quote/">Build your quote</a></div><div class="s tall" id="a2"></div></div></section>
+<section class="alt" id="about"><h2 class="head">A Modern Approach<br><i>to an</i> Age Old Tradition</h2><div class="intro"><div class="s tall" id="a1"></div><div class="txt"><div class="s tall mob" id="a3"></div><p>A wedding deserves to be told like a story. A glance across the mandapam, a parent’s quiet tears, a laugh nobody planned: we photograph your day the way it felt.</p><p>Based in Hyderabad, Vertex covers Andhra, Telangana and destination weddings, with candid and traditional photography and cinematic films.</p><a class="btn" href="build-your-quote/">Build your quote</a></div><div class="s tall" id="a2"></div></div></section>
 <section class="dark"><p>Selected Frames</p><div class="row" id="strip"></div></section>
 <section class="big"><div class="row" id="mosaic"></div></section>
 <div class="mag" id="mag"></div>
-<section id="cine"><video id="bg" muted loop autoplay playsinline></video><div><h2>Soul + Cinema</h2><p>Light, ritual and motion, held in a film you will return to.</p></div></section>
-<section id="stories"><h2>Every Couple, a Poem</h2><p>Open a collection to see more.</p><div class="grid" id="st"></div></section>
+<section id="cine"><video id="bg" muted loop autoplay playsinline></video><div><h2 id="ch">Soul + Cinema</h2><p id="ct">Light, ritual and motion, held in a film you will return to.</p></div></section>
+<section id="stories"><h2>Every Couple, a Poem</h2><p>Real weddings, told frame by frame.</p><div class="grid" id="st"></div><p style="margin-top:44px"><a class="btn" href="stories.html">View all stories</a></p></section>
 <section class="alt" id="films"><h2>Wedding Films</h2><div class="grid" id="fm"></div></section>
 <section id="contact"><h2>Tell us your story</h2><p>Share your date and venue with us on WhatsApp.</p><div class="form"><input id="cn" placeholder="Your name"><input id="cd" type="date" aria-label="Wedding date"><textarea id="cm" rows="3" placeholder="Venue and events"></textarea><button class="btn" id="send">Send on WhatsApp</button></div></section>
 
@@ -87,14 +87,13 @@ pick(E,14).forEach(u=>{const c=document.createElement('div');c.className='cell';
 const H=(D.heroImages?.length?D.heroImages:snap).filter(Boolean);let n=0;
 const hero=d=>{if(!H.length)return;n=(n+d+H.length)%H.length;$('hi').style.backgroundImage=`url('${url(H[n],2000)}')`};
 hero(0);$('prev').onclick=()=>hero(-1);$('next').onclick=()=>hero(1);
-[['a1',D.aboutPhoto?.[0]||pool[0]],['a2',pool[1]],['a3',D.aboutPhoto?.[0]||pool[0]]].forEach(([id,u])=>{if(u)$(id).style.backgroundImage=`url('${url(u)}')`});
+[['a1',D.aboutPhoto?.[0]||pool[0]],['a2',D.introRight?.[0]||pool[1]],['a3',D.aboutPhoto?.[0]||pool[0]]].forEach(([id,u])=>{if(u)$(id).style.backgroundImage=`url('${url(u)}')`});
 const cells=(l,w)=>l.map(u=>`<div class="s" ${bg(u,w)}></div>`);
 $('strip').innerHTML=cells(pick(snap,10),600).join('');
-$('mosaic').innerHTML=cells(pick(pool,10,5),900).join('');
-const m=cells(pick(pool,14,2),700);m.splice(7,0,'<div class="quote">a growing archive of<b>“Stories<br>Worth Keeping”</b>wedding frames</div>');$('mag').innerHTML=m.join('');
-$('st').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="card" data-k="${k}"><span class="s" ${bg(D[k]?.[0],600)}></span>${v}</button>`).join('');
-$('st').querySelectorAll('button').forEach(b=>b.onclick=()=>open_(b.dataset.k));
-const V=D.videos||[],file=V.find(v=>v.type!=='yt'&&v.url);if(file)$('bg').src=encodeURI(file.url);
+$('mosaic').innerHTML=cells((D.mosaicGrid?.length?D.mosaicGrid:pick(pool,10,5)),900).join('');
+const m=cells((D.frames?.length?pick(D.frames,14):pick(pool,14,2)),700);m.splice(7,0,'<div class="quote">a growing archive of<b>“Stories<br>Worth Keeping”</b>wedding frames</div>');$('mag').innerHTML=m.join('');
+$('st').innerHTML=D.stories?.length?D.stories.slice(0,3).map(x=>`<a class="card" href="stories.html#${esc(x.id)}"><span class="s" ${bg(x.cover||x.photos?.[0],600)}></span>${esc(x.name)} · ${esc(x.location)}</a>`).join(''):'<p style="grid-column:1/-1">Stories are coming soon.</p>';
+const V=D.videos||[],file=V.find(v=>v.type!=='yt'&&v.url);const C=D.soulCinema||{},vid=C.video||file?.url;if(vid)$('bg').src=encodeURI(vid);if(C.heading)$('ch').textContent=C.heading;if(C.text)$('ct').textContent=C.text;
 $('fm').innerHTML=(V.length?V:[{},{},{}]).map(v=>`<div class="s">${v.type==='yt'?`<iframe src="https://www.youtube.com/embed/${esc(v.id)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe>`:v.url?`<video src="${esc(encodeURI(v.url))}" controls playsinline preload="metadata"></video>`:'<p style="margin-top:80%">Film coming soon</p>'}</div>`).join('');
 if(D.logo?.[0])document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=`<img src="${url(D.logo[0],400)}" alt="Vertex">`);
 const p=String(D.site?.phone||'').replace(/\D/g,'').slice(-10);if(p){phone=p;$('tel').href='tel:+91'+p;$('tel').textContent='+91 '+p}
